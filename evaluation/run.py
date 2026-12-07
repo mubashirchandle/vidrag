@@ -246,6 +246,10 @@ def evaluate(args: argparse.Namespace) -> dict:
                 except (APIError, ValueError) as error:
                     result["generation_error"] = api_failure(error)
                 print(f"  {case['id']}", flush=True)
+
+    if generator:
+        results["generator_cost_usd"] = generator.cost_usd
+        results["judge_costs_usd"] = {judge.model: judge.cost_usd for judge in judges}
     return results
 
 

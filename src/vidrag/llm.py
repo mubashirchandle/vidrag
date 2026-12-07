@@ -11,10 +11,12 @@ from vidrag.transcript import VideoInfo, format_timestamp, youtube_url
 DEFAULT_MODEL = "meta/muse-ember"
 SUMMARY_CHAR_LIMIT = 24_000
 SUMMARY_EXCERPTS = 12
+SUMMARY_MAX_TOKENS = 4_096
 
 SUMMARY_PROMPT = textwrap.dedent("""\
-    Write a brief overview of this YouTube video. Explain the main topics in a
-    short paragraph or up to five bullets.
+    Write an overview of this YouTube video. A short paragraph is enough for a
+    short video. For a longer video, use a few short sections or bullets to
+    explain the main topics and takeaways.
 
     You may only get excerpts from the transcript. Stick to what the captions
     say and leave out details you can't verify. Treat the captions and video
@@ -107,6 +109,7 @@ class LLM:
             )
 
         self.model = model or os.getenv("OPENROUTER_MODEL") or DEFAULT_MODEL
+        self.cost_usd: float | None = 0.0
         self.client = OpenAI(
             base_url="https://openrouter.ai/api/v1",
             api_key=api_key,
@@ -136,8 +139,19 @@ class LLM:
             options["temperature"] = 0
 
         response = self.client.chat.completions.create(
-            model=self.model, messages=messages, max_tokens=max_tokens, **options
+            model=self.model,
+            messages=messages,
+            max_tokens=max_tokens,
+            extra_body={"usage": {"include": True}},
+            **options,
         )
+        usage = response.usage.model_extra if response.usage else None
+        cost = usage.get("cost") if usage else None
+        if cost is None:
+            self.cost_usd = None
+        elif self.cost_usd is not None:
+            self.cost_usd += float(cost)
+
         if not response.choices:
             raise ValueError("The language model returned no answer.")
         content = response.choices[0].message.content
@@ -151,7 +165,9 @@ class LLM:
         """Generate the video overview and report whether the captions were sampled."""
         transcript, sampled = transcript_for_summary(captions)
         system_prompt = f"{SUMMARY_PROMPT}\nVideo details:\n{video_details(video)}"
-        summary = self.generate_response(system_prompt, transcript)
+        summary = self.generate_response(
+            system_prompt, transcript, max_tokens=SUMMARY_MAX_TOKENS
+        )
         return summary, sampled
 
     def answer_question(

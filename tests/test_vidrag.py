@@ -7,7 +7,12 @@ from unittest.mock import patch
 from langchain_core.embeddings.fake import DeterministicFakeEmbedding
 from webvtt import Caption
 
-from vidrag.llm import LLM, SUMMARY_CHAR_LIMIT, transcript_for_summary
+from vidrag.llm import (
+    LLM,
+    SUMMARY_CHAR_LIMIT,
+    SUMMARY_MAX_TOKENS,
+    transcript_for_summary,
+)
 from vidrag.rag import RAG
 from vidrag.transcript import VideoInfo, youtube_video_id
 
@@ -44,6 +49,17 @@ class RetrievalTests(unittest.TestCase):
 
 
 class PromptTests(unittest.TestCase):
+    def test_overview_uses_its_own_response_limit(self):
+        """Give overviews the larger response budget."""
+        video = VideoInfo("6-fOJ79HW9U", "Autoencoders")
+        caption = Caption("00:00:01.000", "00:00:02.000", ["First caption."])
+        with patch.object(
+            LLM, "generate_response", return_value="An overview."
+        ) as generate:
+            summary = LLM(api_key="offline-test").summarize_video(video, [caption])
+        self.assertEqual(summary, ("An overview.", False))
+        self.assertEqual(generate.call_args.kwargs["max_tokens"], SUMMARY_MAX_TOKENS)
+
     def test_short_overview_uses_all_captions(self):
         """Keep complete captions when the transcript fits the limit."""
         captions = [Caption("00:00:01.000", "00:00:02.000", ["First caption."])]
