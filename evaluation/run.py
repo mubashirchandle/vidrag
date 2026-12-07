@@ -7,6 +7,7 @@ from dotenv import dotenv_values
 from langchain_core.documents import Document
 from openai import APIError
 from sklearn.feature_extraction.text import TfidfVectorizer
+from webvtt import Caption
 from yt_dlp.utils import DownloadError
 
 from evaluation.report import write_report
@@ -42,7 +43,11 @@ the video or retrieved transcript and does not offer a substantive answer.
 """.strip()
 
 
-def get_captions(video: VideoInfo, directory: Path, allow_download: bool):
+def get_captions(
+    video: VideoInfo, directory: Path, allow_download: bool
+) -> list[Caption]:
+    """Read captions from the cache, or download them when allowed."""
+    # Older cached files include the title and put the video ID in brackets.
     patterns = (
         f"{video.id}.en*.srt",
         f"*[[]{video.id}[]].en*.srt",
@@ -56,40 +61,46 @@ def get_captions(video: VideoInfo, directory: Path, allow_download: bool):
     if allow_download:
         path, _ = download_transcript(video.url, directory)
         return read_transcript(path)
-    raise ValueError(f"No cached captions for {video.url}. Use --download or --captions-dir.")
+    raise ValueError(
+        f"No cached captions for {video.url}. Use --download or --captions-dir."
+    )
 
 
-def relevant(document: Document, evidence: list[list[int]]) -> bool:
+def covers_evidence(document: Document, evidence: list[list[int]]) -> bool:
+    """Check whether a chunk covers at least half of a labeled time range."""
     start = document.metadata["start_seconds"]
     end = document.metadata["end_seconds"]
-    return any(
-        min(end, gold_end) - max(start, gold_start) >= (gold_end - gold_start) / 2
-        for gold_start, gold_end in evidence
-    )
+    for gold_start, gold_end in evidence:
+        overlap = min(end, gold_end) - max(start, gold_start)
+        if overlap >= (gold_end - gold_start) / 2:
+            return True
+    return False
 
 
 def rank_result(documents: list[Document], evidence: list[list[int]]) -> dict:
-    rank = next(
-        (rank for rank, document in enumerate(documents, 1) if relevant(document, evidence)),
-        None,
-    )
-    return {
-        "first_relevant_rank": rank,
-        "windows": [
-            [document.metadata["start_seconds"], document.metadata["end_seconds"]]
-            for document in documents
-        ],
-    }
+    """Record the rank of the first relevant chunk and the ranges of all hits."""
+    first_relevant_rank = None
+    windows = []
+
+    for rank, document in enumerate(documents, start=1):
+        start = document.metadata["start_seconds"]
+        end = document.metadata["end_seconds"]
+        windows.append([start, end])
+
+        if first_relevant_rank is None and covers_evidence(document, evidence):
+            first_relevant_rank = rank
+
+    return {"first_relevant_rank": first_relevant_rank, "windows": windows}
 
 
-def citation_result(answer: str, documents: list[Document], evidence: list[list[int]]) -> dict:
+def citation_result(
+    answer: str, documents: list[Document], evidence: list[list[int]]
+) -> dict:
+    """Check whether the answer links to retrieved chunks or labeled evidence."""
     urls = [url.rstrip(".,") for url in URL_PATTERN.findall(answer)]
     exact_links = {source["url"] for source in transcript_sources(documents)}
-    gold_links = {
-        source["url"] for source in transcript_sources(
-            [document for document in documents if relevant(document, evidence)]
-        )
-    }
+    evidence_documents = [doc for doc in documents if covers_evidence(doc, evidence)]
+    gold_links = {source["url"] for source in transcript_sources(evidence_documents)}
     return {
         "urls": urls,
         "has_only_retrieved_links": bool(urls) and set(urls) <= exact_links,
@@ -97,18 +108,25 @@ def citation_result(answer: str, documents: list[Document], evidence: list[list[
     }
 
 
-def judge_answer(judge: LLM, case: dict, answer: str, documents: list[Document]) -> dict:
+def judge_answer(
+    judge: LLM, case: dict, answer: str, documents: list[Document]
+) -> dict:
+    """Ask one judge to score correctness, grounding, and abstention."""
     data = {
         "question": case["question"],
         "reference": case.get("answer"),
         "candidate": answer,
         "passages": transcript_sources(documents),
     }
-    reply = judge.complete(JUDGE_PROMPT, json.dumps(data), max_tokens=300, json_output=True)
+    reply = judge.generate_response(
+        JUDGE_PROMPT, json.dumps(data), max_tokens=300, json_output=True
+    )
     if reply.startswith("```"):
         reply = reply.partition("\n")[2].lstrip()
     result, _ = json.JSONDecoder().raw_decode(reply)
-    if not isinstance(result, dict) or any(type(result.get(name)) is not bool for name in JUDGE_FIELDS):
+    if not isinstance(result, dict) or any(
+        type(result.get(name)) is not bool for name in JUDGE_FIELDS
+    ):
         raise ValueError("The judge did not return the requested boolean scores.")
     return {
         **{name: result[name] for name in JUDGE_FIELDS},
@@ -117,6 +135,7 @@ def judge_answer(judge: LLM, case: dict, answer: str, documents: list[Document])
 
 
 def api_failure(error: Exception) -> str:
+    """Record the HTTP status of an API failure without saving the response body."""
     if isinstance(error, APIError):
         status = getattr(error, "status_code", "")
         return f"{type(error).__name__} {status}".strip()
@@ -124,16 +143,23 @@ def api_failure(error: Exception) -> str:
 
 
 def evaluate(args: argparse.Namespace) -> dict:
+    """Compare both retrieval methods and optionally generate and grade answers."""
     generator = None
     judges = []
     if args.judge:
         settings = dotenv_values(ROOT / ".env")
         key = settings.get("OPENROUTER_API_KEY")
         if not key:
-            raise ValueError("Put OPENROUTER_API_KEY in the project .env before using --judge.")
-        answer_model = args.answer_model or settings.get("OPENROUTER_MODEL") or DEFAULT_MODEL
+            raise ValueError(
+                "Put OPENROUTER_API_KEY in the project .env before using --judge."
+            )
+        answer_model = (
+            args.answer_model or settings.get("OPENROUTER_MODEL") or DEFAULT_MODEL
+        )
         judge_models = args.judge_model or JUDGE_MODELS
-        if len(judge_models) not in (2, 3) or len(set(judge_models)) != len(judge_models):
+        if len(judge_models) not in (2, 3) or len(set(judge_models)) != len(
+            judge_models
+        ):
             raise ValueError("Select two or three distinct judge models.")
         if answer_model in judge_models:
             raise ValueError("Choose judge models that differ from the answer model.")
@@ -179,44 +205,69 @@ def evaluate(args: argparse.Namespace) -> dict:
         for case in entry["questions"]:
             question = case["question"]
             evidence = case.get("evidence", [])
-            dense_docs = rag.get_documents_for_question(index_id, question, k=max(RANK_CUTOFFS))
-            scores = (lexical_index @ vectorizer.transform([question]).T).toarray().ravel()
+            dense_docs = rag.get_documents_for_question(
+                index_id, question, k=max(RANK_CUTOFFS)
+            )
+            question_vector = vectorizer.transform([question])
+            scores = (lexical_index @ question_vector.T).toarray().ravel()
+            ranked_positions = sorted(
+                range(len(scores)), key=lambda index: -scores[index]
+            )
+            top_positions = ranked_positions[: max(RANK_CUTOFFS)]
             lexical_docs = [
-                chunks[i] for i in sorted(range(len(scores)), key=lambda i: -scores[i])[: max(RANK_CUTOFFS)]
-                if scores[i] > 0
+                chunks[index] for index in top_positions if scores[index] > 0
             ]
             result = {
                 **case,
                 "dense": rank_result(dense_docs, evidence),
                 "lexical": rank_result(lexical_docs, evidence),
-                "wrong_video_chunks": sum(doc.metadata["video_id"] != video.id for doc in dense_docs),
+                "wrong_video_chunks": sum(
+                    doc.metadata["video_id"] != video.id for doc in dense_docs
+                ),
             }
             record["cases"].append(result)
             if generator and "summary" in record:
                 try:
-                    answer = generator.answer_question(question, dense_docs, video, record["summary"])
+                    answer = generator.answer_question(
+                        question, dense_docs, video, record["summary"]
+                    )
                     result["generated_answer"] = answer
                     result["citations"] = citation_result(answer, dense_docs, evidence)
                     result["judges"] = {}
                     for judge in judges:
                         try:
-                            result["judges"][judge.model] = judge_answer(judge, case, answer, dense_docs)
+                            result["judges"][judge.model] = judge_answer(
+                                judge, case, answer, dense_docs
+                            )
                         except (APIError, ValueError) as error:
-                            result["judges"][judge.model] = {"error": api_failure(error)}
+                            result["judges"][judge.model] = {
+                                "error": api_failure(error)
+                            }
                 except (APIError, ValueError) as error:
                     result["generation_error"] = api_failure(error)
                 print(f"  {case['id']}", flush=True)
     return results
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Evaluate VidRAG on captioned YouTube videos.")
+def main() -> None:
+    """Run the benchmark from the command line and save its results."""
+    parser = argparse.ArgumentParser(
+        description="Evaluate VidRAG on captioned YouTube videos."
+    )
     parser.add_argument("--captions-dir", type=Path, default=ROOT / "data/transcript")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/evaluation")
-    parser.add_argument("--download", action="store_true", help="Download any missing captions")
-    parser.add_argument("--judge", action="store_true", help="Generate and judge answers using OpenRouter")
+    parser.add_argument(
+        "--download", action="store_true", help="Download any missing captions"
+    )
+    parser.add_argument(
+        "--judge",
+        action="store_true",
+        help="Generate and judge answers using OpenRouter",
+    )
     parser.add_argument("--answer-model", help="Override the answer model for --judge")
-    parser.add_argument("--judge-model", action="append", help="Use two or three --judge-model options")
+    parser.add_argument(
+        "--judge-model", action="append", help="Use two or three --judge-model options"
+    )
     args = parser.parse_args()
     if not args.judge and (args.answer_model or args.judge_model):
         parser.error("--answer-model and --judge-model require --judge")
@@ -236,7 +287,10 @@ def main():
         or "generated_answer" not in case
         for case in cases
     ):
-        parser.exit(1, "Some generation or judging requests failed. See results.json for details.\n")
+        parser.exit(
+            1,
+            "Some generation or judging requests failed. See results.json for details.\n",
+        )
 
 
 if __name__ == "__main__":

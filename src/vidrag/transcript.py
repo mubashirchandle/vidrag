@@ -13,6 +13,8 @@ ENGLISH_TRACKS = ("en", "en-US", "en-GB", "en-orig")
 
 @dataclass(frozen=True)
 class VideoInfo:
+    """Store the YouTube metadata used in the UI and LLM prompts."""
+
     id: str
     title: str
     channel: str | None = None
@@ -21,21 +23,25 @@ class VideoInfo:
 
     @property
     def url(self) -> str:
+        """Return the short YouTube URL for this video."""
         return youtube_url(self.id)
 
 
 def youtube_url(video_id: str, seconds: int | None = None) -> str:
+    """Build a YouTube URL, with a timestamp when one is given."""
     url = f"https://youtu.be/{video_id}"
     return url if seconds is None else f"{url}?t={seconds}"
 
 
 def format_timestamp(seconds: int) -> str:
+    """Format elapsed seconds as minutes and seconds, with hours when needed."""
     hours, remainder = divmod(seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
     return f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
 
 
 def youtube_video_id(url: str) -> str:
+    """Read the video ID from a YouTube watch or share link."""
     parsed = urlsplit(url.strip())
     parts = parsed.path.strip("/").split("/")
     video_id = ""
@@ -54,6 +60,7 @@ def youtube_video_id(url: str) -> str:
 
 
 def read_transcript(path: Path) -> list[Caption]:
+    """Read nonempty captions from an SRT or WebVTT file."""
     transcript = webvtt.from_srt(path) if path.suffix == ".srt" else webvtt.read(path)
     captions = [caption for caption in transcript if caption.text.strip()]
     if not captions:
@@ -64,6 +71,7 @@ def read_transcript(path: Path) -> list[Caption]:
 def download_transcript(
     video_url: str, output_dir: Path = Path("data/transcript")
 ) -> tuple[Path, VideoInfo]:
+    """Download English captions and return their file path and video metadata."""
     video_id = youtube_video_id(video_url)
     output_dir.mkdir(exist_ok=True, parents=True)
     options = {

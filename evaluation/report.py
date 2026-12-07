@@ -12,21 +12,25 @@ METHODS = {"dense": "MiniLM", "lexical": "TF-IDF"}
 
 
 def rate(values) -> dict:
+    """Count passing cases and keep the denominator for the report."""
     values = list(values)
     return {"passed": sum(values), "total": len(values)}
 
 
 def percent(score: dict) -> float:
+    """Turn a pass count into a percentage for the charts."""
     return 100 * score["passed"] / score["total"] if score["total"] else 0
 
 
-def label(score: dict) -> str:
+def rate_label(score: dict) -> str:
+    """Show the percentage and count, or n/a if there were no scores."""
     if not score["total"]:
         return "n/a"
     return f"{percent(score):.1f}% ({score['passed']}/{score['total']})"
 
 
 def retrieval_scores(cases: list[dict], cutoffs: list[int]) -> dict:
+    """Compute hit rates at each cutoff and average the reciprocal ranks."""
     ranks = [case["first_relevant_rank"] or 0 for case in cases]
     return {
         "hit_rate": {k: rate(0 < rank <= k for rank in ranks) for k in cutoffs},
@@ -34,7 +38,18 @@ def retrieval_scores(cases: list[dict], cutoffs: list[int]) -> dict:
     }
 
 
+def judge_rate(cases: list[dict], model: str, field: str) -> dict:
+    """Count a judge's verdicts for one metric, leaving out failed requests."""
+    verdicts = []
+    for case in cases:
+        verdict = case.get("judges", {}).get(model, {})
+        if field in verdict:
+            verdicts.append(verdict[field])
+    return rate(verdicts)
+
+
 def measure(results: dict) -> dict:
+    """Summarize retrieval, answer quality, and citations across the benchmark."""
     cases = [case for video in results["videos"] for case in video["cases"]]
     answerable = [case for case in cases if "answer" in case]
     unanswered = [case for case in cases if "answer" not in case]
@@ -52,18 +67,10 @@ def measure(results: dict) -> dict:
         "judge_agreement": [],
     }
     for model in results["judge_models"]:
-
-        def scores(group, field):
-            return rate(
-                verdict[field]
-                for case in group
-                if field in (verdict := case.get("judges", {}).get(model, {}))
-            )
-
         metrics["judges"][model] = {
-            "Correct": scores(answerable, "correct"),
-            "Grounded": scores(answerable, "grounded"),
-            "Abstained": scores(unanswered, "abstained"),
+            "Correct": judge_rate(answerable, model, "correct"),
+            "Grounded": judge_rate(answerable, model, "grounded"),
+            "Abstained": judge_rate(unanswered, model, "abstained"),
         }
 
     for first, second in combinations(results["judge_models"], 2):

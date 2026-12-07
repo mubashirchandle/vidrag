@@ -9,7 +9,10 @@ from vidrag.transcript import download_transcript, read_transcript
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Summarize and ask questions about a YouTube video.")
+    """Print a video overview and answer an optional question from the command line."""
+    parser = argparse.ArgumentParser(
+        description="Summarize and ask questions about a YouTube video."
+    )
     parser.add_argument("url", help="YouTube video URL")
     parser.add_argument("question", nargs="?", help="A question about the video")
     args = parser.parse_args()

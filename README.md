@@ -26,10 +26,10 @@ uv run vidrag 'https://youtu.be/6-fOJ79HW9U' 'What do the encoder and decoder do
 
 1. `yt-dlp` fetches English captions. VidRAG keeps the caption times and splits the text into overlapping chunks.
 2. [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) embeds the chunks and questions. Chroma stores the embeddings locally and searches only the selected video and transcript version. Reloading the same captions reuses the indexed chunks.
-3. The first load in a session generates an overview. VidRAG sends at most 24,000 bytes of captions, using up to 12 excerpts spaced across long transcripts. Loading the same video again in that session reuses its overview.
+3. The first load in a session generates an overview. VidRAG sends at most 24,000 characters of captions, using up to 12 excerpts spaced across long transcripts. Loading the same video again in that session reuses its overview.
 4. For each question, OpenRouter receives the video metadata, overview, question, and up to ten retrieved passages. VidRAG asks the model to cite the supplied YouTube timestamp links and say when the passages do not support an answer. The UI also shows the retrieved passages.
 
-Captions and the Chroma index are stored under `data/`. The default OpenRouter model is `mistralai/mistral-small-2603`.
+Captions and the Chroma index are stored under `data/`. The default OpenRouter model is `meta/muse-ember`.
 
 ## Evaluation
 
