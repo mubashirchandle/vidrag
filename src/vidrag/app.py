@@ -1,75 +1,120 @@
+import logging
+from dataclasses import dataclass
+
 import streamlit as st
+from openai import APIError
+from yt_dlp.utils import DownloadError
 
-from vidrag.llm import LLM
+from vidrag.llm import LLM, transcript_sources
 from vidrag.rag import RAG
-from vidrag.transcript import download_transcript, read_transcript
+from vidrag.transcript import VideoInfo, download_transcript, read_transcript, youtube_video_id
 
-APP_TITLE = "VidRAG"
+LOGGER = logging.getLogger(__name__)
 
 
-def main():
-    if "rag" in st.session_state:
-        rag = st.session_state.get("rag")
-    else:
-        rag = RAG()
-        st.session_state["rag"] = rag
+@dataclass(frozen=True)
+class LoadedVideo:
+    info: VideoInfo
+    index_id: str
+    summary: str
+    sampled: bool
 
-    if st.session_state.get("llm"):
-        llm = st.session_state.get("llm")
-    else:
-        llm = LLM()
-        st.session_state["llm"] = llm
 
-    st.set_page_config(
-        page_title=APP_TITLE,
-        page_icon="📚",
-    )
+@st.cache_resource(show_spinner=False)
+def get_rag() -> RAG:
+    return RAG()
 
-    st.title(APP_TITLE)
 
-    columns = st.columns([8, 2], vertical_alignment="bottom")
-    with columns[0]:
-        video_url = st.text_input(
-            label="Video URL",
-            placeholder="https://youtube.com/watch?v=...",
-        )
-    with columns[1]:
-        load_video_clicked = st.button("Load Video", type="primary", width="stretch")
+def load_video(url: str) -> None:
+    try:
+        video_id = youtube_video_id(url)
+        loaded_videos = st.session_state.setdefault("loaded_videos", {})
+        if video_id not in loaded_videos:
+            with st.spinner("Loading captions and writing the overview..."):
+                llm = LLM()
+                path, video = download_transcript(url)
+                captions = read_transcript(path)
+                index_id = get_rag().add_video(video, captions)
+                summary, sampled = llm.summarize_video(video, captions)
+                loaded_videos[video_id] = LoadedVideo(video, index_id, summary, sampled)
+        if loaded_videos[video_id] != st.session_state.get("video"):
+            st.session_state["video"] = loaded_videos[video_id]
+            st.session_state["question"] = ""
+            st.session_state.pop("answer", None)
+    except ValueError as error:
+        st.error(str(error))
+    except DownloadError:
+        st.error("Could not download captions for this YouTube video.")
+    except APIError:
+        st.error("Could not generate the overview. Check your OpenRouter settings and try again.")
+    except Exception:
+        LOGGER.exception("Could not load video")
+        st.error("Could not read or index the captions for this video.")
 
-    if load_video_clicked:
-        transcript_file, video_info = download_transcript(video_url)
-        st.session_state["video_index_id"] = rag.add_video(
-            video_info, read_transcript(transcript_file)
-        )
-        st.session_state["video_info"] = video_info
-        st.session_state["transcript_file_path"] = transcript_file
-        st.session_state["question"] = ""
-        st.session_state["response"] = ""
 
-    if st.session_state.get("video_info"):
-        video_info = st.session_state.get("video_info")
-        st.divider()
+def answer_question(video: LoadedVideo, question: str) -> None:
+    question = question.strip()
+    if not question:
+        st.warning("Enter a question about this video.")
+        return
+    st.session_state.pop("answer", None)
+    try:
+        with st.spinner("Finding an answer..."):
+            docs = get_rag().get_documents_for_question(video.index_id, question)
+            answer = LLM().answer_question(question, docs, video.info, video.summary)
+        st.session_state["answer"] = answer, transcript_sources(docs)
+    except ValueError as error:
+        st.error(str(error))
+    except APIError:
+        st.error("Could not generate an answer. Check your OpenRouter settings and try again.")
+    except Exception:
+        LOGGER.exception("Could not answer question")
+        st.error("Could not retrieve passages for this question.")
 
-        st.subheader(video_info.title)
 
-        columns = st.columns([8, 2], vertical_alignment="bottom")
-        with columns[0]:
-            question = st.text_input(
-                label="Question",
-                placeholder="Enter your question",
-            )
-        with columns[1]:
-            get_answer_clicked = st.button(
-                "Get Answer", type="primary", width="stretch"
-            )
+def main() -> None:
+    st.set_page_config(page_title="VidRAG", page_icon="📚")
+    st.title("VidRAG")
 
-        if get_answer_clicked:
-            related_docs = rag.get_documents_for_question(st.session_state["video_index_id"], question)
-            response = llm.answer_question(question, related_docs)
-            st.session_state["response"] = response
+    with st.form("video_form", border=False):
+        url_col, load_col = st.columns([8, 2], vertical_alignment="bottom")
+        with url_col:
+            url = st.text_input("Video URL", placeholder="https://youtube.com/watch?v=...")
+        with load_col:
+            load = st.form_submit_button("Load Video", type="primary", width="stretch")
+    if load:
+        load_video(url)
 
-    if st.session_state.get("response"):
-        st.markdown(st.session_state.get("response"))
+    video = st.session_state.get("video")
+    if video is None:
+        return
+
+    st.divider()
+    st.subheader(video.info.title)
+    st.link_button("Watch on YouTube", video.info.url)
+    st.markdown("**Overview**")
+    st.markdown(video.summary)
+    if video.sampled:
+        st.caption("This overview uses caption excerpts sampled across the video.")
+
+    with st.form("question_form", border=False):
+        question_col, answer_col = st.columns([8, 2], vertical_alignment="bottom")
+        with question_col:
+            question = st.text_input("Question", key="question")
+        with answer_col:
+            ask = st.form_submit_button("Get Answer", type="primary", width="stretch")
+    if ask:
+        answer_question(video, question)
+
+    if "answer" in st.session_state:
+        answer, sources = st.session_state["answer"]
+        st.markdown("**Answer**")
+        st.markdown(answer)
+        if sources:
+            with st.expander("Retrieved transcript passages"):
+                for source in sources:
+                    st.markdown(f"[{source['timestamp']}]({source['url']})")
+                    st.text(source["transcript"])
 
 
 if __name__ == "__main__":
