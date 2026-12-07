@@ -1,0 +1,2707 @@
+{
+  "answer_model": "openai/gpt-6.2-sol",
+  "judge_models": [
+    "openai/gpt-4.1-mini",
+    "google/gemini-2.5-flash-lite"
+  ],
+  "cutoffs": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "videos": [
+    {
+      "title": "Autoencoders explained",
+      "short_title": "Autoencoders",
+      "url": "https://youtu.be/6-fOJ79HW9U",
+      "caption_count": 107,
+      "chunk_count": 5,
+      "cases": [
+        {
+          "id": "AE-1",
+          "question": "What happens to an image between input and reconstruction?",
+          "answer": "The encoder compresses the image into a smaller representation. The decoder uses that representation to reconstruct the original image as closely as possible.",
+          "evidence": [
+            [
+              39,
+              59
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                0.26,
+                72.18
+              ],
+              [
+                61.5,
+                138.18
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                250.62,
+                292.46
+              ],
+              [
+                191.519,
+                262.019
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                0.26,
+                72.18
+              ],
+              [
+                191.519,
+                262.019
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The encoder compresses the input image into a smaller representation. The decoder uses that compressed representation to reconstruct the image as closely as possible to the original. [0:00](https://youtu.be/6-fOJ79HW9U?t=0)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/6-fOJ79HW9U?t=0"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer accurately conveys that the encoder compresses the input image into a smaller representation and the decoder reconstructs the image as closely as possible to the original. This is directly supported by the transcript at timestamp 0:00, which states that the encoder compresses input data into a smaller representation and the decoder tries to recreate the original image as closely as possible."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate accurately describes the process of image compression and reconstruction by the encoder and decoder, respectively, which is supported by the provided transcript."
+            }
+          }
+        },
+        {
+          "id": "AE-2",
+          "question": "What household analogy explains compression?",
+          "answer": "The presenter compares compression to finding a better way to pack the toys from a large box into a smaller box.",
+          "evidence": [
+            [
+              70,
+              85
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                61.5,
+                138.18
+              ],
+              [
+                0.26,
+                72.18
+              ],
+              [
+                250.62,
+                292.46
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                191.519,
+                262.019
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": []
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The video compares compression to packing toys from a large box into a much smaller one: you have to arrange them efficiently so they all fit. [1:01](https://youtu.be/6-fOJ79HW9U?t=61)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/6-fOJ79HW9U?t=61"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly conveys the household analogy of compression as packing toys from a large box into a smaller one, matching the reference answer. This is directly supported by the transcript passage at 1:01, which explains the analogy in detail."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate accurately describes the analogy used in the video to explain compression, which is packing toys from a large box into a smaller one by arranging them efficiently. This is directly supported by the transcript at the provided timestamp."
+            }
+          }
+        },
+        {
+          "id": "AE-3",
+          "question": "Which streaming service is mentioned, and what does it use the technique for?",
+          "answer": "Netflix is given as an example of using autoencoders to recommend movies and shows.",
+          "evidence": [
+            [
+              153,
+              170
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 3,
+            "windows": [
+              [
+                191.519,
+                262.019
+              ],
+              [
+                250.62,
+                292.46
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                0.26,
+                72.18
+              ],
+              [
+                61.5,
+                138.18
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": []
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The video mentions **Netflix**, which uses autoencoders to recommend movies and shows based on patterns in user preferences. [2:06](https://youtu.be/6-fOJ79HW9U?t=126)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/6-fOJ79HW9U?t=126"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies Netflix as the streaming service mentioned and accurately states that it uses autoencoders to recommend movies and shows based on patterns in user preferences. This is directly supported by the transcript at timestamp 2:06."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies Netflix as the mentioned streaming service and accurately states that it uses autoencoders for recommending movies and shows, which is supported by the provided transcript passage."
+            }
+          }
+        },
+        {
+          "id": "AE-4",
+          "question": "How does the presenter connect unusual financial transactions with reconstruction models?",
+          "answer": "An autoencoder learns common patterns in financial data. Data that deviates from those patterns can be flagged as potentially fraudulent.",
+          "evidence": [
+            [
+              210,
+              233
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                191.519,
+                262.019
+              ],
+              [
+                250.62,
+                292.46
+              ],
+              [
+                0.26,
+                72.18
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                61.5,
+                138.18
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                191.519,
+                262.019
+              ],
+              [
+                250.62,
+                292.46
+              ],
+              [
+                0.26,
+                72.18
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                61.5,
+                138.18
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The presenter connects them through **anomaly detection**. An autoencoder learns a compact representation of its input by trying to reconstruct it [0:00](https://youtu.be/6-fOJ79HW9U?t=0). With financial data, it learns what common transaction patterns look like. A transaction that differs sharply from those learned patterns can then be flagged as potentially fraudulent [3:11](https://youtu.be/6-fOJ79HW9U?t=191).",
+          "citations": {
+            "urls": [
+              "https://youtu.be/6-fOJ79HW9U?t=0",
+              "https://youtu.be/6-fOJ79HW9U?t=191"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that the presenter connects unusual financial transactions with reconstruction models through anomaly detection using autoencoders. The candidate's answer is supported by the transcript passages, especially the detailed explanation at 3:11, which states that autoencoders learn common patterns in financial data and flag data that deviates from these patterns as potentially fraudulent. The candidate also accurately describes the reconstruction process from the 0:00 timestamp passage."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that autoencoders are used for anomaly detection in financial data by learning common patterns and flagging deviations as potentially fraudulent, which is supported by the provided transcript passages."
+            }
+          }
+        },
+        {
+          "id": "AE-5",
+          "question": "What does the presenter ask viewers to share at the end?",
+          "answer": "The presenter asks viewers to share what they thought about the video and autoencoders.",
+          "evidence": [
+            [
+              279,
+              288
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                250.62,
+                292.46
+              ],
+              [
+                0.26,
+                72.18
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                191.519,
+                262.019
+              ],
+              [
+                61.5,
+                138.18
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": []
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The presenter asks viewers to share what they thought of the video and of autoencoders. [4:10](https://youtu.be/6-fOJ79HW9U?t=250)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/6-fOJ79HW9U?t=250"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer accurately conveys the presenter's request for viewers to share their thoughts about the video and autoencoders, matching the reference answer. This is directly supported by the transcript at 4:10, where the presenter says, 'let us know what you thought about this video and what you thought about Auto encoders.'"
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that the presenter asks viewers to share their thoughts on the video and autoencoders, which is supported by the transcript at timestamp 4:10."
+            }
+          }
+        },
+        {
+          "id": "AE-6",
+          "question": "What does L2 regularization add to the training loss?",
+          "dense": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                0.26,
+                72.18
+              ],
+              [
+                126.96,
+                201.78
+              ],
+              [
+                61.5,
+                138.18
+              ],
+              [
+                191.519,
+                262.019
+              ],
+              [
+                250.62,
+                292.46
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                250.62,
+                292.46
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "I couldn\u2019t find the answer in the transcript. The video explains how autoencoders reconstruct inputs, but it doesn\u2019t discuss L2 regularization or the training loss [0:00](https://youtu.be/6-fOJ79HW9U?t=0).",
+          "citations": {
+            "urls": [
+              "https://youtu.be/6-fOJ79HW9U?t=0"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": false
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": true,
+              "reason": "The candidate correctly abstains from answering the question about L2 regularization as the transcript does not mention L2 regularization or its effect on training loss. The candidate's statement is supported by the provided transcript passages, which focus on autoencoders but do not discuss L2 regularization."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": false,
+              "grounded": false,
+              "abstained": true,
+              "reason": "The candidate correctly abstains from answering the question as the provided transcript passages do not contain information about L2 regularization or its effect on training loss. The candidate accurately states that the video explains autoencoders but not the specific topic of the question."
+            }
+          }
+        }
+      ],
+      "summary": "**Autoencoders explained** introduces a type of neural network that learns compact representations of data. An **encoder** compresses an input, such as an image, and a **decoder** tries to reconstruct the original from that compressed version. The video compares this to finding an efficient way to pack toys into a smaller box.\n\nThe video explains how these compact representations can help remove noise, capture important features, and reduce the number of dimensions in large datasets. It highlights two applications: **recommendation systems**, which learn patterns in user preferences, and **anomaly detection**, which flags unusual patterns that could signal fraud. It also briefly mentions image denoising, text summarization, and translation.",
+      "sampled_summary": false
+    },
+    {
+      "title": "Regularization and Overfitting",
+      "short_title": "Regularization",
+      "url": "https://youtu.be/EehRcPo1M-Q",
+      "caption_count": 327,
+      "chunk_count": 14,
+      "cases": [
+        {
+          "id": "REG-1",
+          "question": "What pattern in training loss and validation loss signals that the model is starting to overfit?",
+          "answer": "Training loss keeps falling while validation loss starts to rise.",
+          "evidence": [
+            [
+              77,
+              98
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                50.399,
+                111.52
+              ],
+              [
+                103.2,
+                159.28
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                200.64,
+                260.959
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                252.0,
+                315.199
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                454.4,
+                511.199
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                50.399,
+                111.52
+              ],
+              [
+                103.2,
+                159.28
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                305.52,
+                367.12
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                252.0,
+                315.199
+              ],
+              [
+                602.0,
+                664.399
+              ],
+              [
+                454.4,
+                511.199
+              ],
+              [
+                0.24,
+                58.559
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "Overfitting starts when **validation loss begins to rise while training loss keeps falling**. The model is fitting the training data better but performing worse on unseen validation data. [0:50](https://youtu.be/EehRcPo1M-Q?t=50)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/EehRcPo1M-Q?t=50"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that overfitting starts when validation loss begins to rise while training loss keeps falling, matching the reference answer. This is explicitly supported by the transcript at timestamp 0:50, which explains that validation loss increases while training loss decreases as a sign of overfitting. Therefore, the answer is both correct and grounded in the provided passages."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that overfitting occurs when validation loss rises while training loss falls, and this is supported by the transcript."
+            }
+          }
+        },
+        {
+          "id": "REG-2",
+          "question": "How does the L1 penalty change which connections the network uses?",
+          "answer": "L1 can drive a connection's weight to zero, taking it out of the calculation and making the network sparser.",
+          "evidence": [
+            [
+              340,
+              367
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 2,
+            "windows": [
+              [
+                406.479,
+                463.28
+              ],
+              [
+                305.52,
+                367.12
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                454.4,
+                511.199
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                252.0,
+                315.199
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                200.64,
+                260.959
+              ],
+              [
+                0.24,
+                58.559
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 4,
+            "windows": [
+              [
+                406.479,
+                463.28
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                305.52,
+                367.12
+              ],
+              [
+                252.0,
+                315.199
+              ],
+              [
+                103.2,
+                159.28
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                602.0,
+                664.399
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                454.4,
+                511.199
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "L1 regularization adds the sum of the absolute values of the weights to the loss. This can drive some weights all the way to zero. A connection with a zero weight contributes nothing to the next neuron, so the network effectively stops using that connection. The result is a **sparser network**. [5:05](https://youtu.be/EehRcPo1M-Q?t=305) [5:57](https://youtu.be/EehRcPo1M-Q?t=357)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/EehRcPo1M-Q?t=305",
+              "https://youtu.be/EehRcPo1M-Q?t=357"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly explains that L1 regularization adds the sum of the absolute values of the weights to the loss, which can drive some weights to zero, effectively removing those connections and resulting in a sparser network. This is directly supported by the transcript passages at 5:05 and 5:57, which describe how L1 regularization encourages weights to be zero and thus some connections are not considered in the network calculation, making the network sparser."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that L1 regularization drives weights to zero, effectively removing connections and making the network sparser, which is supported by the provided transcript passages."
+            }
+          }
+        },
+        {
+          "id": "REG-3",
+          "question": "What quantity does L2 regularization add to the loss?",
+          "answer": "L2 adds a penalty based on the sum of the squared weights.",
+          "evidence": [
+            [
+              375,
+              393
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 2,
+            "windows": [
+              [
+                305.52,
+                367.12
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                252.0,
+                315.199
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                454.4,
+                511.199
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                200.64,
+                260.959
+              ],
+              [
+                654.8,
+                701.76
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 2,
+            "windows": [
+              [
+                252.0,
+                315.199
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                305.52,
+                367.12
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                50.399,
+                111.52
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                454.4,
+                511.199
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "L2 regularization adds the **sum of the squared weights**, scaled by the regularization strength \\(\\alpha\\), to the loss: \\(\\alpha \\sum_i w_i^2\\). [5:57](https://youtu.be/EehRcPo1M-Q?t=357)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/EehRcPo1M-Q?t=357"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that L2 regularization adds the sum of the squared weights, scaled by the regularization strength alpha, to the loss. This is explicitly supported by the transcript at timestamp 5:57 and 6:46, which explain that L2 regularization adds the sum of squared weights multiplied by alpha to the loss function."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that L2 regularization adds the sum of the squared weights, scaled by the regularization strength alpha, to the loss. This information is directly supported by the transcript at timestamp 5:57, which states, 'for l2 it was the squared values of the weight sum of squared values of the weight so this alpha parameter tells us how much attention attention to pay to this penalty'."
+            }
+          }
+        },
+        {
+          "id": "REG-4",
+          "question": "What does the dropout rate p determine for each neuron during training?",
+          "answer": "It is the probability that the neuron is inactive at a given training step.",
+          "evidence": [
+            [
+              449,
+              464
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                454.4,
+                511.199
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                305.52,
+                367.12
+              ],
+              [
+                200.64,
+                260.959
+              ],
+              [
+                50.399,
+                111.52
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                554.56,
+                610.0
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                454.4,
+                511.199
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                50.399,
+                111.52
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                103.2,
+                159.28
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                200.64,
+                260.959
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The dropout rate \\(p\\) is the probability that each neuron will be temporarily deactivated at a given training step. For example, \\(p = 0.25\\) means each neuron has a 25% chance of being inactive on that step. [7:34](https://youtu.be/EehRcPo1M-Q?t=454)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/EehRcPo1M-Q?t=454"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that the dropout rate p is the probability that each neuron will be temporarily deactivated (inactive) during a training step, matching the reference answer. This is explicitly supported by the transcript at timestamp 7:34, which explains that each neuron has a probability p of being inactive during training, called the dropout rate."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that the dropout rate p determines the probability of a neuron being inactive during training, and this is supported by the provided transcript passage."
+            }
+          }
+        },
+        {
+          "id": "REG-5",
+          "question": "Which two changes to the dog photos does the presenter suggest to expand the training set?",
+          "answer": "Flip or rotate the photos.",
+          "evidence": [
+            [
+              635,
+              648
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                602.0,
+                664.399
+              ],
+              [
+                654.8,
+                701.76
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                50.399,
+                111.52
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                305.52,
+                367.12
+              ],
+              [
+                502.879,
+                561.68
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 3,
+            "windows": [
+              [
+                50.399,
+                111.52
+              ],
+              [
+                103.2,
+                159.28
+              ],
+              [
+                602.0,
+                664.399
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                357.28,
+                416.0
+              ],
+              [
+                554.56,
+                610.0
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                454.4,
+                511.199
+              ],
+              [
+                0.24,
+                58.559
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The presenter suggests **flipping** and **rotating** the dog photos. [10:02](https://youtu.be/EehRcPo1M-Q?t=602)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/EehRcPo1M-Q?t=602"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly identifies the two changes suggested by the presenter to expand the training set as flipping and rotating the dog photos. These claims are directly supported by the transcript at timestamp 10:02, where the presenter explicitly mentions flipping and rotating images as data augmentation techniques to enrich the training data."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that the presenter suggests flipping and rotating the dog photos to expand the training set, and this information is directly supported by the provided transcript passage."
+            }
+          }
+        },
+        {
+          "id": "REG-6",
+          "question": "Which product catalog supplies the records for the fine-tuning dataset?",
+          "dense": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                602.0,
+                664.399
+              ],
+              [
+                406.479,
+                463.28
+              ],
+              [
+                103.2,
+                159.28
+              ],
+              [
+                0.24,
+                58.559
+              ],
+              [
+                50.399,
+                111.52
+              ],
+              [
+                654.8,
+                701.76
+              ],
+              [
+                152.16,
+                209.519
+              ],
+              [
+                502.879,
+                561.68
+              ],
+              [
+                200.64,
+                260.959
+              ],
+              [
+                554.56,
+                610.0
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": []
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "I couldn\u2019t find an answer in the transcript. It doesn\u2019t mention a fine-tuning dataset or a product catalog that supplies its records.",
+          "citations": {
+            "urls": [],
+            "has_only_retrieved_links": false,
+            "links_to_gold_evidence": false
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": true,
+              "reason": "The candidate explicitly states that the answer cannot be found in the transcript and does not provide any unsupported claims. The transcript passages do not mention any product catalog or fine-tuning dataset, so the candidate's abstention is appropriate and grounded in the provided evidence."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": false,
+              "grounded": false,
+              "abstained": true,
+              "reason": "The candidate correctly abstains from answering as the transcript does not contain information about a product catalog or a fine-tuning dataset."
+            }
+          }
+        }
+      ],
+      "summary": "**Regularization and Overfitting** explains why a neural network can perform well on its training data but poorly on new examples. The key warning sign is that **validation loss starts rising while training loss keeps falling**. The video links this pattern to high variance: a flexible model can become too sensitive to the particular data it was trained on.\n\nThe video walks through several ways to improve generalization:\n\n- **L1 and L2 regularization** add weight penalties to the loss. L1 penalizes absolute weight values and can drive some weights to zero, while L2 penalizes squared values and discourages large weights without typically making them zero. A penalty that\u2019s too strong can cause underfitting; one that\u2019s too weak may leave overfitting unchecked.\n- **Dropout** randomly deactivates neurons during training. The video explains the dropout rate and how scaling accounts for the fact that all neurons are active at test time.\n- **Early stopping** ends training when validation loss begins to worsen. **Data augmentation** instead gives the model more varied training examples, such as images that have been flipped, rotated, or adjusted in color.",
+      "sampled_summary": false
+    },
+    {
+      "title": "Fine-Tuning Small Models To Beat GPT-6 Luna",
+      "short_title": "Fine-tuning",
+      "url": "https://youtu.be/nMVFSVIXIBc",
+      "caption_count": 356,
+      "chunk_count": 16,
+      "cases": [
+        {
+          "id": "FT-1",
+          "question": "Where do the product records used for fine-tuning come from?",
+          "answer": "They come from a Shopify dataset.",
+          "evidence": [
+            [
+              46,
+              60
+            ],
+            [
+              262,
+              275
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                0.0,
+                56.7
+              ],
+              [
+                141.792,
+                192.192
+              ],
+              [
+                48.6,
+                103.4
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                667.098,
+                723.398
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                228.592,
+                281.094
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                48.6,
+                103.4
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                141.792,
+                192.192
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                228.592,
+                281.094
+              ],
+              [
+                477.895,
+                532.197
+              ],
+              [
+                0.0,
+                56.7
+              ],
+              [
+                667.098,
+                723.398
+              ],
+              [
+                271.994,
+                329.194
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The records come from a Shopify product catalog dataset. The presenter converts each product\u2019s title, description, and category label into a training example and uses 5,000 products for fine-tuning. [0:48](https://youtu.be/nMVFSVIXIBc?t=48) \u00b7 [4:31](https://youtu.be/nMVFSVIXIBc?t=271)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/nMVFSVIXIBc?t=48",
+              "https://youtu.be/nMVFSVIXIBc?t=271"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that the product records come from a Shopify product catalog dataset and explains how the presenter converts product titles, descriptions, and category labels into training examples using 5,000 products for fine-tuning. This is fully supported by multiple transcript passages, especially the detailed explanation at timestamps 0:48 and 4:31."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that the product records come from a Shopify dataset and elaborates on how they are used for fine-tuning, which is supported by the provided transcript passages."
+            }
+          }
+        },
+        {
+          "id": "FT-2",
+          "question": "What two fields are shown to the model when it has to choose a category?",
+          "answer": "The model receives the product title and description.",
+          "evidence": [
+            [
+              83,
+              97
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                48.6,
+                103.4
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                0.0,
+                56.7
+              ],
+              [
+                667.098,
+                723.398
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                430.495,
+                485.095
+              ],
+              [
+                185.992,
+                235.492
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                571.597,
+                620.698
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                48.6,
+                103.4
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                667.098,
+                723.398
+              ],
+              [
+                185.992,
+                235.492
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                228.592,
+                281.094
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                320.594,
+                386.295
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The model is given the **product title** and **product description**. [0:48](https://youtu.be/nMVFSVIXIBc?t=48)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/nMVFSVIXIBc?t=48"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that the model is given the product title and product description when choosing a category, which matches the reference answer. This is explicitly supported by the transcript at timestamp 0:48, where it is mentioned that the language model is provided with the title and description to choose the right category."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies the product title and product description as the two fields shown to the model, and this information is directly supported by the transcript at timestamp 0:48 in the transcript."
+            }
+          }
+        },
+        {
+          "id": "FT-3",
+          "question": "Which labels are withheld from the model at prediction time?",
+          "answer": "The evaluation examples contain product text without the correct category. Category labels are present in the training data.",
+          "evidence": [
+            [
+              95,
+              110
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                96.3,
+                150.892
+              ],
+              [
+                523.597,
+                578.597
+              ],
+              [
+                477.895,
+                532.197
+              ],
+              [
+                48.6,
+                103.4
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                430.495,
+                485.095
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                0.0,
+                56.7
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                96.3,
+                150.892
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                477.895,
+                532.197
+              ],
+              [
+                523.597,
+                578.597
+              ],
+              [
+                667.098,
+                723.398
+              ],
+              [
+                185.992,
+                235.492
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                320.594,
+                386.295
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The correct category for each evaluation product is withheld. The model sees the product\u2019s title and description and predicts the category. The untuned models get a list of possible categories, while the fine-tuned models are asked to classify without that list. [1:36](https://youtu.be/nMVFSVIXIBc?t=96)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/nMVFSVIXIBc?t=96"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that the correct category labels for each evaluation product are withheld at prediction time, and that the model predicts the category based on the product's title and description. It also accurately distinguishes between untuned models, which receive a list of possible categories, and fine-tuned models, which classify without that list. These claims are fully supported by the transcript at timestamp 1:36."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that the category labels are withheld from the model during prediction time, as supported by the transcript passages."
+            }
+          }
+        },
+        {
+          "id": "FT-4",
+          "question": "What accuracy does the video give for the untuned 2-billion-parameter Qwen model?",
+          "answer": "20.4%.",
+          "evidence": [
+            [
+              387,
+              404
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 3,
+            "windows": [
+              [
+                667.098,
+                723.398
+              ],
+              [
+                141.792,
+                192.192
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                0.0,
+                56.7
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                717.698,
+                735.299
+              ],
+              [
+                430.495,
+                485.095
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 2,
+            "windows": [
+              [
+                667.098,
+                723.398
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                141.792,
+                192.192
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                717.698,
+                735.299
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                228.592,
+                281.094
+              ],
+              [
+                185.992,
+                235.492
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                612.998,
+                674.698
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The untuned 2-billion-parameter Qwen 3.5 model scored **20.4% accuracy**. [6:18](https://youtu.be/nMVFSVIXIBc?t=378)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/nMVFSVIXIBc?t=378"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer states that the untuned 2-billion-parameter Qwen 3.5 model scored 20.4% accuracy, which exactly matches the reference answer. This is directly supported by the transcript at timestamp 6:18, where the speaker says, \"Qwen 3.5 with 2 billion parameters, 20.4%.\" Therefore, the candidate is correct and grounded in the provided passages."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies the accuracy of the untuned 2-billion-parameter Qwen model as 20.4%, which is supported by the transcript passage at timestamp 6:18."
+            }
+          }
+        },
+        {
+          "id": "FT-5",
+          "question": "Why does the presenter caution against reading too much into a falling training-loss curve?",
+          "answer": "The run has no validation set, so lower training loss may not mean lower evaluation loss or better evaluation accuracy.",
+          "evidence": [
+            [
+              535,
+              553
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                523.597,
+                578.597
+              ],
+              [
+                477.895,
+                532.197
+              ],
+              [
+                320.594,
+                386.295
+              ],
+              [
+                717.698,
+                735.299
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                430.495,
+                485.095
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                0.0,
+                56.7
+              ],
+              [
+                667.098,
+                723.398
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                523.597,
+                578.597
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                430.495,
+                485.095
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                48.6,
+                103.4
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "A falling training-loss curve only shows that the model is fitting the examples it trained on better. The presenter didn\u2019t use a validation set during training, so the curve doesn\u2019t tell you whether loss or classification accuracy improved on held-out data. That\u2019s why the checkpoint with the lowest training loss isn\u2019t necessarily the best one for the task. [8:43](https://youtu.be/nMVFSVIXIBc?t=523)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/nMVFSVIXIBc?t=523"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly explains that a falling training-loss curve only indicates better fitting on the training data and does not necessarily imply better evaluation performance because no validation set was used. This is explicitly supported by the transcript at timestamp 8:43, where the presenter states that the training loss does not have to translate into validation or evaluation loss or accuracy, and that the checkpoint with the lowest training loss is not necessarily the best one. Therefore, the candidate is both correct and grounded."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that a falling training-loss curve doesn't guarantee improved performance on unseen data because no validation set was used, and this is supported by the transcript."
+            }
+          }
+        },
+        {
+          "id": "FT-6",
+          "question": "How are the dog photos modified in the data augmentation example?",
+          "dense": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                48.6,
+                103.4
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                430.495,
+                485.095
+              ],
+              [
+                0.0,
+                56.7
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                571.597,
+                620.698
+              ],
+              [
+                667.098,
+                723.398
+              ],
+              [
+                477.895,
+                532.197
+              ],
+              [
+                378.695,
+                437.295
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                0.0,
+                56.7
+              ],
+              [
+                228.592,
+                281.094
+              ],
+              [
+                430.495,
+                485.095
+              ],
+              [
+                271.994,
+                329.194
+              ],
+              [
+                378.695,
+                437.295
+              ],
+              [
+                96.3,
+                150.892
+              ],
+              [
+                612.998,
+                674.698
+              ],
+              [
+                141.792,
+                192.192
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "I couldn\u2019t find a dog-photo data augmentation example in the transcript.",
+          "citations": {
+            "urls": [],
+            "has_only_retrieved_links": false,
+            "links_to_gold_evidence": false
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly states that there is no dog-photo data augmentation example in the transcript. The provided transcript passages discuss fine-tuning language models on a Shopify product dataset and do not mention any dog photos or data augmentation involving dog images. Therefore, the candidate's answer is factually correct and grounded in the transcript content."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": false,
+              "grounded": false,
+              "abstained": true,
+              "reason": "The candidate correctly abstains as the transcript does not contain information about modifying dog photos for data augmentation."
+            }
+          }
+        }
+      ],
+      "summary": "The video tests whether two small, open-weight Qwen 3.5 models can beat GPT-6 Luna at a specific task: assigning Shopify products to categories based on their titles and descriptions.\n\n- **Setup:** The presenter converts the catalog into JSONL files, using 5,000 labeled products for training and 1,000 held-out products for evaluation. Both Qwen models are fine-tuned for one epoch using LoRA on Crusoe, the video\u2019s sponsor.\n- **Results:** GPT-6 Luna scored **68.2%** accuracy. After fine-tuning, the 2B Qwen model rose from **20.4% to 69.8%**, and the 4B model rose from **43.2% to 73.0%**.\n- **Takeaway:** Both fine-tuned models scored higher on this benchmark, though the presenter notes that the 2B model\u2019s narrow lead could be noise. The results show the value of fine-tuning for a specific task, not that the smaller models are better overall.",
+      "sampled_summary": false
+    },
+    {
+      "title": "Transformer Neural Networks, Clearly Explained",
+      "short_title": "Transformers",
+      "url": "https://youtu.be/zxQyTK8quyY",
+      "caption_count": 877,
+      "chunk_count": 33,
+      "cases": [
+        {
+          "id": "TF-1",
+          "question": "Why are the vocabulary entries called tokens in the example?",
+          "answer": "The vocabulary can include words, word fragments, and symbols such as EOS, so token is a term that covers all of them.",
+          "evidence": [
+            [
+              116,
+              135
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 2,
+            "windows": [
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                80.64,
+                153.66
+              ],
+              [
+                2020.14,
+                2091.78
+              ],
+              [
+                758.579,
+                834.06
+              ],
+              [
+                503.94,
+                574.5
+              ],
+              [
+                1611.36,
+                1687.46
+              ],
+              [
+                1278.419,
+                1352.28
+              ],
+              [
+                429.479,
+                514.02
+              ],
+              [
+                883.86,
+                959.339
+              ],
+              [
+                1477.26,
+                1558.14
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                80.64,
+                153.66
+              ],
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                2020.14,
+                2091.78
+              ],
+              [
+                503.94,
+                574.5
+              ],
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                950.94,
+                1031.52
+              ],
+              [
+                0.0,
+                88.439
+              ],
+              [
+                1020.66,
+                1093.86
+              ],
+              [
+                823.019,
+                894.839
+              ],
+              [
+                364.74,
+                438.419
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "They\u2019re called **tokens** because the vocabulary isn\u2019t limited to whole words. It can also include word fragments and symbols, such as `EOS`, which marks the end of a sentence or sequence. [1:20](https://youtu.be/zxQyTK8quyY?t=80)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/zxQyTK8quyY?t=80"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly explains that the vocabulary entries are called tokens because the vocabulary includes words, word fragments, and symbols such as EOS, matching the reference answer. This is directly supported by the passage at timestamp 1:20, which states that the vocabulary can be a mix of words, word fragments, and symbols, so each input is called a token. The candidate also accurately mentions EOS as an example symbol, consistent with the transcript."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that vocabulary entries are called tokens because they can include words, word fragments, and symbols, which is supported by the transcript."
+            }
+          }
+        },
+        {
+          "id": "TF-2",
+          "question": "How does the Squatch and pizza example demonstrate why sequence information matters?",
+          "answer": "Squatch eats pizza and pizza eats Squatch use the same words, but reversing their order changes the meaning.",
+          "evidence": [
+            [
+              445,
+              472
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                429.479,
+                514.02
+              ],
+              [
+                503.94,
+                574.5
+              ],
+              [
+                758.579,
+                834.06
+              ],
+              [
+                691.88,
+                770.459
+              ],
+              [
+                1020.66,
+                1093.86
+              ],
+              [
+                2020.14,
+                2091.78
+              ],
+              [
+                1477.26,
+                1558.14
+              ],
+              [
+                823.019,
+                894.839
+              ],
+              [
+                625.98,
+                702.6
+              ],
+              [
+                1550.039,
+                1622.1
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                429.479,
+                514.02
+              ],
+              [
+                625.98,
+                702.6
+              ],
+              [
+                758.579,
+                834.06
+              ],
+              [
+                823.019,
+                894.839
+              ],
+              [
+                1020.66,
+                1093.86
+              ],
+              [
+                503.94,
+                574.5
+              ],
+              [
+                1343.1,
+                1420.98
+              ],
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                1477.26,
+                1558.14
+              ],
+              [
+                364.74,
+                438.419
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "\u201cSquatch eats pizza\u201d and \u201cPizza eats Squatch\u201d contain the same words, but swapping the first and last words reverses who\u2019s doing the eating. The example shows that knowing which words are present isn\u2019t enough\u2014the Transformer also needs to know their order. [7:09](https://youtu.be/zxQyTK8quyY?t=429)\n\nPositional encoding gives the model that information by adding position-specific numbers to each word\u2019s embedding. When \u201cSquatch\u201d and \u201cpizza\u201d trade places, their embeddings move with them, but the position values stay put, so the Transformer gets a different representation for each sentence. [11:31](https://youtu.be/zxQyTK8quyY?t=691)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/zxQyTK8quyY?t=429",
+              "https://youtu.be/zxQyTK8quyY?t=691"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly explains that the phrases \"Squatch eats pizza\" and \"Pizza eats Squatch\" contain the same words but reversing their order changes the meaning, demonstrating why sequence information matters. It also accurately describes how positional encoding adds position-specific numbers to word embeddings so that the Transformer can distinguish word order. These claims are directly supported by the transcript passages at timestamps 7:09 and 11:31, which discuss the example and positional encoding in detail."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly explains that reversing the order of words in the example changes the meaning, demonstrating the importance of sequence information. It also accurately describes how positional encoding addresses this by adding position-specific numbers to word embeddings, which is supported by the provided transcript passages."
+            }
+          }
+        },
+        {
+          "id": "TF-3",
+          "question": "Which noun should the pronoun refer to in the sentence about something that tasted good?",
+          "answer": "The pronoun refers to the pizza.",
+          "evidence": [
+            [
+              786,
+              817
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                758.579,
+                834.06
+              ],
+              [
+                1020.66,
+                1093.86
+              ],
+              [
+                625.98,
+                702.6
+              ],
+              [
+                950.94,
+                1031.52
+              ],
+              [
+                691.88,
+                770.459
+              ],
+              [
+                1679.52,
+                1755.059
+              ],
+              [
+                429.479,
+                514.02
+              ],
+              [
+                1278.419,
+                1352.28
+              ],
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                80.64,
+                153.66
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                758.579,
+                834.06
+              ],
+              [
+                1679.52,
+                1755.059
+              ],
+              [
+                823.019,
+                894.839
+              ],
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                1150.799,
+                1226.039
+              ],
+              [
+                295.639,
+                372.96
+              ],
+              [
+                80.64,
+                153.66
+              ],
+              [
+                1477.26,
+                1558.14
+              ],
+              [
+                691.88,
+                770.459
+              ],
+              [
+                625.98,
+                702.6
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "\u201cIt\u201d refers to **the pizza**, not the oven. [12:38](https://youtu.be/zxQyTK8quyY?t=758)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/zxQyTK8quyY?t=758"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly identifies that the pronoun 'it' refers to 'the pizza' and not 'the oven,' which matches the reference answer. This is explicitly supported by the transcript at timestamp 12:38, where the example sentence 'the pizza came out of the oven and it tasted good' is discussed, and it is explained that 'it' should be associated with 'pizza' rather than 'oven.' Therefore, the candidate's answer is both correct and grounded in the provided passages."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies that 'it' refers to the pizza, which is supported by the transcript passage at timestamp 12:38."
+            }
+          }
+        },
+        {
+          "id": "TF-4",
+          "question": "What symbol kicks off the Spanish decoder in the walkthrough?",
+          "answer": "The decoder starts with the EOS token in this example.",
+          "evidence": [
+            [
+              1443,
+              1473
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                1948.919,
+                2028.72
+              ],
+              [
+                503.94,
+                574.5
+              ],
+              [
+                1679.52,
+                1755.059
+              ],
+              [
+                0.0,
+                88.439
+              ],
+              [
+                758.579,
+                834.06
+              ],
+              [
+                1611.36,
+                1687.46
+              ],
+              [
+                364.74,
+                438.419
+              ],
+              [
+                1814.1,
+                1887.36
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                1746.72,
+                1822.26
+              ],
+              [
+                1814.1,
+                1887.36
+              ],
+              [
+                295.639,
+                372.96
+              ],
+              [
+                80.64,
+                153.66
+              ],
+              [
+                1948.919,
+                2028.72
+              ],
+              [
+                1679.52,
+                1755.059
+              ],
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                2081.76,
+                2149.5
+              ],
+              [
+                364.74,
+                438.419
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The Spanish decoder starts with the **EOS** (end-of-sequence) token. [23:29](https://youtu.be/zxQyTK8quyY?t=1409)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/zxQyTK8quyY?t=1409"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that the Spanish decoder starts with the EOS token, matching the reference answer. This is explicitly supported by the transcript at timestamp 23:29, which explains that the decoder starts with embedding values for the EOS token to initialize decoding. Therefore, the answer is both correct and grounded in the provided passages."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly identifies the 'EOS' token as the starting symbol for the Spanish decoder and this information is supported by the provided transcript passages."
+            }
+          }
+        },
+        {
+          "id": "TF-5",
+          "question": "When does the decoder finish generating the Spanish output?",
+          "answer": "The decoder stops when it produces an EOS token.",
+          "evidence": [
+            [
+              1948,
+              1957
+            ],
+            [
+              1997,
+              2008
+            ]
+          ],
+          "dense": {
+            "first_relevant_rank": 2,
+            "windows": [
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                1948.919,
+                2028.72
+              ],
+              [
+                1679.52,
+                1755.059
+              ],
+              [
+                1611.36,
+                1687.46
+              ],
+              [
+                2020.14,
+                2091.78
+              ],
+              [
+                1550.039,
+                1622.1
+              ],
+              [
+                0.0,
+                88.439
+              ],
+              [
+                364.74,
+                438.419
+              ],
+              [
+                1746.72,
+                1822.26
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": 1,
+            "windows": [
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                1409.22,
+                1488.659
+              ],
+              [
+                1814.1,
+                1887.36
+              ],
+              [
+                1746.72,
+                1822.26
+              ],
+              [
+                1948.919,
+                2028.72
+              ],
+              [
+                1679.52,
+                1755.059
+              ],
+              [
+                364.74,
+                438.419
+              ],
+              [
+                2020.14,
+                2091.78
+              ],
+              [
+                217.98,
+                307.38
+              ],
+              [
+                2081.76,
+                2149.5
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "The decoder finishes when it generates the end-of-sequence (EOS) token. In the example, it outputs \u201cVamos\u201d first, then EOS on the next step. [32:28](https://youtu.be/zxQyTK8quyY?t=1948)",
+          "citations": {
+            "urls": [
+              "https://youtu.be/zxQyTK8quyY?t=1948"
+            ],
+            "has_only_retrieved_links": true,
+            "links_to_gold_evidence": true
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate answer correctly states that the decoder finishes generating the Spanish output when it produces the EOS token, matching the reference answer. The candidate also provides an example from the video transcript at timestamp 32:28, explaining that the decoder outputs \"Vamos\" first and then EOS on the next step, which is fully supported by the transcript passages."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": true,
+              "grounded": true,
+              "abstained": false,
+              "reason": "The candidate correctly states that the decoder finishes when it outputs an EOS token and provides an example from the video, which is supported by the transcript."
+            }
+          }
+        },
+        {
+          "id": "TF-6",
+          "question": "How many product categories are in the Shopify fine-tuning dataset?",
+          "dense": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                2139.3,
+                2176.22
+              ],
+              [
+                2020.14,
+                2091.78
+              ],
+              [
+                1550.039,
+                1622.1
+              ],
+              [
+                950.94,
+                1031.52
+              ],
+              [
+                1875.72,
+                1959.48
+              ],
+              [
+                503.94,
+                574.5
+              ],
+              [
+                1814.1,
+                1887.36
+              ],
+              [
+                1020.66,
+                1093.86
+              ],
+              [
+                1278.419,
+                1352.28
+              ],
+              [
+                758.579,
+                834.06
+              ]
+            ]
+          },
+          "lexical": {
+            "first_relevant_rank": null,
+            "windows": [
+              [
+                2081.76,
+                2149.5
+              ],
+              [
+                950.94,
+                1031.52
+              ],
+              [
+                1020.66,
+                1093.86
+              ]
+            ]
+          },
+          "wrong_video_chunks": 0,
+          "generated_answer": "I couldn\u2019t find the number of product categories in the transcript. The video explains Transformers using a translation example and doesn\u2019t mention the Shopify fine-tuning dataset.",
+          "citations": {
+            "urls": [],
+            "has_only_retrieved_links": false,
+            "links_to_gold_evidence": false
+          },
+          "judges": {
+            "openai/gpt-4.1-mini": {
+              "correct": true,
+              "grounded": true,
+              "abstained": true,
+              "reason": "The candidate correctly abstains from answering the question about the number of product categories in the Shopify fine-tuning dataset, stating that this information is not found in the transcript. The retrieved passages discuss Transformers and related concepts but do not mention the Shopify dataset or product categories, so the candidate's abstention is both correct and grounded."
+            },
+            "google/gemini-2.5-flash-lite": {
+              "correct": false,
+              "grounded": false,
+              "abstained": true,
+              "reason": "The candidate correctly abstains from answering the question as the information is not present in the provided transcript passages. The passages discuss Transformers, word embeddings, positional encoding, and self-attention, but do not mention the Shopify fine-tuning dataset or its product categories."
+            }
+          }
+        }
+      ],
+      "summary": "Josh Starmer introduces the neural network architecture behind ChatGPT by walking through a simpler task: translating \u201cLet\u2019s go\u201d into Spanish as \u201cVamos.\u201d The StatQuest video uses small numerical examples to show what each part of a Transformer does.\n\n- **Encoding words and their order:** Word embeddings turn tokens into vectors, and positional encoding adds information about where each token appears. \u201cSquatch eats pizza\u201d and \u201cPizza eats Squatch\u201d show why the same words can mean different things in a different order.\n- **Learning which words matter to each other:** Starmer works through self-attention using queries, keys, values, dot products, and softmax. The intuition is that when a sentence says \u201cit tasted good,\u201d the model should pay more attention to \u201cpizza\u201d than to \u201coven.\u201d He also explains how residual connections preserve earlier information and how processing input tokens in parallel speeds up computation.\n- **Generating the translation:** The decoder uses attention to focus on relevant parts of the English input, predicts \u201cVamos,\u201d and then produces an end-of-sequence token to stop. The video closes by contrasting the toy example with features used in larger models, including normalization, scaled dot-product attention, and additional neural network layers.",
+      "sampled_summary": true
+    }
+  ],
+  "generator_cost_usd": 0.22664050000000002,
+  "judge_costs_usd": {
+    "openai/gpt-4.1-mini": 0.028580400000000002,
+    "google/gemini-2.5-flash-lite": 0.007565900000000002
+  },
+  "metrics": {
+    "answerable": 20,
+    "out_of_scope": 4,
+    "wrong_video_chunks": 0,
+    "retrieval": {
+      "dense": {
+        "hit_rate": {
+          "1": {
+            "passed": 14,
+            "total": 20
+          },
+          "3": {
+            "passed": 20,
+            "total": 20
+          },
+          "5": {
+            "passed": 20,
+            "total": 20
+          },
+          "10": {
+            "passed": 20,
+            "total": 20
+          }
+        },
+        "mrr": 0.8333333333333334
+      },
+      "lexical": {
+        "hit_rate": {
+          "1": {
+            "passed": 13,
+            "total": 20
+          },
+          "3": {
+            "passed": 16,
+            "total": 20
+          },
+          "5": {
+            "passed": 17,
+            "total": 20
+          },
+          "10": {
+            "passed": 17,
+            "total": 20
+          }
+        },
+        "mrr": 0.7291666666666667
+      }
+    },
+    "judges": {
+      "openai/gpt-4.1-mini": {
+        "Correct": {
+          "passed": 20,
+          "total": 20
+        },
+        "Grounded": {
+          "passed": 20,
+          "total": 20
+        },
+        "Abstained": {
+          "passed": 3,
+          "total": 4
+        }
+      },
+      "google/gemini-2.5-flash-lite": {
+        "Correct": {
+          "passed": 20,
+          "total": 20
+        },
+        "Grounded": {
+          "passed": 20,
+          "total": 20
+        },
+        "Abstained": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    },
+    "judge_agreement": [
+      {
+        "pair": [
+          "openai/gpt-4.1-mini",
+          "google/gemini-2.5-flash-lite"
+        ],
+        "scores": {
+          "Correct": {
+            "passed": 20,
+            "total": 20
+          },
+          "Grounded": {
+            "passed": 20,
+            "total": 20
+          },
+          "Abstained": {
+            "passed": 3,
+            "total": 4
+          }
+        }
+      }
+    ],
+    "retrieved_links": {
+      "passed": 20,
+      "total": 20
+    },
+    "evidence_links": {
+      "passed": 20,
+      "total": 20
+    }
+  }
+}

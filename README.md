@@ -79,6 +79,20 @@ The exact-link check passed on 19/20 answers. The evidence-link check passed on 
 
 For the question about the household analogy for compression, MiniLM found the toy-box example at rank 1. [Source at 1:01](https://youtu.be/6-fOJ79HW9U?t=61)
 
+### Model comparison
+
+Muse Ember, GPT-6.2 Sol, and Claude Opus 5.5 each generated their own video overviews and answered the same 24 questions using the same retrieved passages. A case counted as correct, grounded, or abstained if both judges passed it.
+
+| Model | Correct | Grounded | Abstained | Exact links | Evidence links | Generator cost | Judge cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Muse Ember](evaluation/model-comparison/muse-ember.json) | 20/20 | 20/20 | 4/4 | 20/20 | 20/20 | $0.0224 | $0.0366 |
+| [GPT-6.2 Sol](evaluation/model-comparison/gpt-6.2-sol.json) | 20/20 | 20/20 | 3/4 | 20/20 | 20/20 | $0.2266 | $0.0361 |
+| [Claude Opus 5.5](evaluation/model-comparison/claude-opus-5.5.json) | 19/20 | 19/20 | 4/4 | 20/20 | 20/20 | $0.7377 | $0.0384 |
+
+Muse Ember passed both judges on all 20 answerable questions and all four out-of-scope questions at the lowest generation cost. Generator cost includes the overviews and answers. Judge cost covers the separate grading requests.
+
+![Answer scores for Muse Ember, GPT-6.2 Sol, and Claude Opus 5.5](evaluation/model-comparison/answer-models.png)
+
 ### Run the evaluation
 
 Run retrieval on its own, or add `--judge` to generate and grade the answers. `--download` fetches captions that are missing from `data/transcript/`. Judged runs use OpenRouter credits.
