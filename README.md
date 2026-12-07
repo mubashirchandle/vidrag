@@ -51,6 +51,34 @@ For retrieval, MiniLM and the TF-IDF keyword baseline search the same caption ch
 
 Retrieval, correctness, grounding, and citation rates use the 20 answerable questions. Abstention uses the four out-of-scope questions.
 
+### Retrieval results
+
+| Method | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MiniLM | 14/20 | 20/20 | 20/20 | 20/20 | 0.833 |
+| TF-IDF | 13/20 | 16/20 | 17/20 | 17/20 | 0.729 |
+
+MiniLM found a relevant passage in the first three results for 20/20 answerable questions. TF-IDF did so for 16/20. Across all 24 questions, MiniLM returned 0 chunks from the wrong video.
+
+![Retrieval hit rates for MiniLM and TF-IDF](evaluation/results/retrieval.png)
+
+![Hit@3 for MiniLM and TF-IDF on each video](evaluation/results/retrieval-by-video.png)
+
+### Mistral Small run
+
+The first full run used `mistralai/mistral-small-2603` to generate answers.
+
+| Judge | Correct | Grounded | Abstained |
+| --- | ---: | ---: | ---: |
+| GPT-4.1 Mini | 20/20 | 20/20 | 4/4 |
+| Gemini 2.5 Flash-Lite | 20/20 | 20/20 | 4/4 |
+
+The exact-link check passed on 19/20 answers. The evidence-link check passed on 19/20. [Question-level Mistral results](evaluation/results/results.json)
+
+![Mistral Small answer scores by judge](evaluation/results/answer-quality.png)
+
+For the question about the household analogy for compression, MiniLM found the toy-box example at rank 1. [Source at 1:01](https://youtu.be/6-fOJ79HW9U?t=61)
+
 ### Run the evaluation
 
 Run retrieval on its own, or add `--judge` to generate and grade the answers. `--download` fetches captions that are missing from `data/transcript/`. Judged runs use OpenRouter credits.

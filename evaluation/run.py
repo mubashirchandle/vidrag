@@ -104,9 +104,10 @@ def judge_answer(judge: LLM, case: dict, answer: str, documents: list[Document])
         "candidate": answer,
         "passages": transcript_sources(documents),
     }
-    result = json.loads(
-        judge.complete(JUDGE_PROMPT, json.dumps(data), max_tokens=300, json_output=True)
-    )
+    reply = judge.complete(JUDGE_PROMPT, json.dumps(data), max_tokens=300, json_output=True)
+    if reply.startswith("```"):
+        reply = reply.partition("\n")[2].lstrip()
+    result, _ = json.JSONDecoder().raw_decode(reply)
     if not isinstance(result, dict) or any(type(result.get(name)) is not bool for name in JUDGE_FIELDS):
         raise ValueError("The judge did not return the requested boolean scores.")
     return {
