@@ -11,3 +11,5 @@ wheels/
 
 # Vector store
 data
+
+.env

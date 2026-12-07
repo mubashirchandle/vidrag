@@ -57,7 +57,7 @@ class RAG:
 
         metadata = {
             "start_time": start_time,
-            "end": end_time,
+            "end_time": end_time,
             "raw_transcript": raw_transcript,
         }
         document_text = "\n".join([line.text for line in chunk_lines])
