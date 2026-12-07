@@ -17,6 +17,7 @@ class VideoInfo:
     title: str
     channel: str | None = None
     duration: int | None = None
+    thumbnail: str | None = None
 
     @property
     def url(self) -> str:
@@ -73,6 +74,7 @@ def download_transcript(
         "skip_download": True,
         "noplaylist": True,
         "quiet": True,
+        "noprogress": True,
         "outtmpl": str(output_dir / "%(id)s.%(ext)s"),
     }
 
@@ -84,6 +86,7 @@ def download_transcript(
         title=metadata.get("title") or video_id,
         channel=metadata.get("channel") or metadata.get("uploader"),
         duration=metadata.get("duration"),
+        thumbnail=metadata.get("thumbnail"),
     )
     tracks = metadata.get("requested_subtitles") or {}
     for language in ENGLISH_TRACKS:

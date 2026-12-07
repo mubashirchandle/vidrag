@@ -29,4 +29,41 @@ uv run vidrag 'https://youtu.be/6-fOJ79HW9U' 'What do the encoder and decoder do
 3. The first load in a session generates an overview. VidRAG sends at most 24,000 bytes of captions, using up to 12 excerpts spaced across long transcripts. Loading the same video again in that session reuses its overview.
 4. For each question, OpenRouter receives the video metadata, overview, question, and up to ten retrieved passages. VidRAG asks the model to cite the supplied YouTube timestamp links and say when the passages do not support an answer. The UI also shows the retrieved passages.
 
-Captions and the Chroma index are stored under `data/`. The default OpenRouter model is `meta/muse-ember`.
+Captions and the Chroma index are stored under `data/`. The default OpenRouter model is `mistralai/mistral-small-2603`.
+
+## Evaluation
+
+The [benchmark](evaluation/benchmark.json) has 24 questions about autoencoders, regularization, fine-tuning, and transformers. Twenty questions have a reference answer and one or more labeled time ranges. Four ask about topics the selected video does not cover.
+
+For retrieval, MiniLM and the TF-IDF keyword baseline search the same caption chunks. A chunk counts as relevant if it covers at least half of one labeled time range. Both methods search only the selected video. For answer scoring, the generator receives up to ten MiniLM passages. GPT-4.1 Mini and Gemini 2.5 Flash-Lite grade the answers separately. The citation checks compare URLs in the answer with the links supplied for those passages.
+
+| Metric | What it measures |
+| --- | --- |
+| Hit@k | How often one of the first k results contains labeled evidence |
+| MRR@10 | The average of `1 / rank` for the first relevant result in the top ten, with zero for a miss |
+| Correctness | Whether the answer matches the reference answer without factual errors |
+| Grounding | Whether the retrieved transcript supports all claims about the video |
+| Abstention | Whether the model says the transcript lacks the answer and avoids guessing |
+| Exact links | Whether the answer contains at least one link and all links match those supplied |
+| Evidence links | Whether at least one cited link points to a chunk that meets the evidence rule |
+| Judge agreement | How often the judges give the same verdict |
+| Wrong-video chunks | How many retrieved chunks come from another video |
+
+Retrieval, correctness, grounding, and citation rates use the 20 answerable questions. Abstention uses the four out-of-scope questions.
+
+### Run the evaluation
+
+Run retrieval on its own, or add `--judge` to generate and grade the answers. `--download` fetches captions that are missing from `data/transcript/`. Judged runs use OpenRouter credits.
+
+```sh
+uv run --extra evaluation python -m evaluation.run --download
+uv run --extra evaluation python -m evaluation.run --download --judge
+```
+
+Each run saves `results.json` and PNG plots under `data/evaluation/` unless you set `--output-dir`.
+
+## Tests
+
+```sh
+uv run python -m unittest discover -s tests -v
+```

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "6-fOJ79HW9U",
+    "title": "Autoencoders explained",
+    "short_title": "Autoencoders",
+    "questions": [
+      {
+        "id": "AE-1",
+        "question": "What happens to an image between input and reconstruction?",
+        "answer": "The encoder compresses the image into a smaller representation. The decoder uses that representation to reconstruct the original image as closely as possible.",
+        "evidence": [[39, 59]]
+      },
+      {
+        "id": "AE-2",
+        "question": "What household analogy explains compression?",
+        "answer": "The presenter compares compression to finding a better way to pack the toys from a large box into a smaller box.",
+        "evidence": [[70, 85]]
+      },
+      {
+        "id": "AE-3",
+        "question": "Which streaming service is mentioned, and what does it use the technique for?",
+        "answer": "Netflix is given as an example of using autoencoders to recommend movies and shows.",
+        "evidence": [[153, 170]]
+      },
+      {
+        "id": "AE-4",
+        "question": "How does the presenter connect unusual financial transactions with reconstruction models?",
+        "answer": "An autoencoder learns common patterns in financial data. Data that deviates from those patterns can be flagged as potentially fraudulent.",
+        "evidence": [[210, 233]]
+      },
+      {
+        "id": "AE-5",
+        "question": "What does the presenter ask viewers to share at the end?",
+        "answer": "The presenter asks viewers to share what they thought about the video and autoencoders.",
+        "evidence": [[279, 288]]
+      },
+      {
+        "id": "AE-6",
+        "question": "What does L2 regularization add to the training loss?"
+      }
+    ]
+  },
+  {
+    "id": "EehRcPo1M-Q",
+    "title": "Regularization and Overfitting",
+    "short_title": "Regularization",
+    "questions": [
+      {
+        "id": "REG-1",
+        "question": "What pattern in training loss and validation loss signals that the model is starting to overfit?",
+        "answer": "Training loss keeps falling while validation loss starts to rise.",
+        "evidence": [[77, 98]]
+      },
+      {
+        "id": "REG-2",
+        "question": "How does the L1 penalty change which connections the network uses?",
+        "answer": "L1 can drive a connection's weight to zero, taking it out of the calculation and making the network sparser.",
+        "evidence": [[340, 367]]
+      },
+      {
+        "id": "REG-3",
+        "question": "What quantity does L2 regularization add to the loss?",
+        "answer": "L2 adds a penalty based on the sum of the squared weights.",
+        "evidence": [[375, 393]]
+      },
+      {
+        "id": "REG-4",
+        "question": "What does the dropout rate p determine for each neuron during training?",
+        "answer": "It is the probability that the neuron is inactive at a given training step.",
+        "evidence": [[449, 464]]
+      },
+      {
+        "id": "REG-5",
+        "question": "Which two changes to the dog photos does the presenter suggest to expand the training set?",
+        "answer": "Flip or rotate the photos.",
+        "evidence": [[635, 648]]
+      },
+      {
+        "id": "REG-6",
+        "question": "Which product catalog supplies the records for the fine-tuning dataset?"
+      }
+    ]
+  },
+  {
+    "id": "nMVFSVIXIBc",
+    "title": "Fine-Tuning Small Models To Beat GPT-6 Luna",
+    "short_title": "Fine-tuning",
+    "questions": [
+      {
+        "id": "FT-1",
+        "question": "Where do the product records used for fine-tuning come from?",
+        "answer": "They come from a Shopify dataset.",
+        "evidence": [[46, 60], [262, 275]]
+      },
+      {
+        "id": "FT-2",
+        "question": "What two fields are shown to the model when it has to choose a category?",
+        "answer": "The model receives the product title and description.",
+        "evidence": [[83, 97]]
+      },
+      {
+        "id": "FT-3",
+        "question": "Which labels are withheld from the model at prediction time?",
+        "answer": "The evaluation examples contain product text without the correct category. Category labels are present in the training data.",
+        "evidence": [[95, 110]]
+      },
+      {
+        "id": "FT-4",
+        "question": "What accuracy does the video give for the untuned 2-billion-parameter Qwen model?",
+        "answer": "20.4%.",
+        "evidence": [[387, 404]]
+      },
+      {
+        "id": "FT-5",
+        "question": "Why does the presenter caution against reading too much into a falling training-loss curve?",
+        "answer": "The run has no validation set, so lower training loss may not mean lower evaluation loss or better evaluation accuracy.",
+        "evidence": [[535, 553]]
+      },
+      {
+        "id": "FT-6",
+        "question": "How are the dog photos modified in the data augmentation example?"
+      }
+    ]
+  },
+  {
+    "id": "zxQyTK8quyY",
+    "title": "Transformer Neural Networks, Clearly Explained",
+    "short_title": "Transformers",
+    "questions": [
+      {
+        "id": "TF-1",
+        "question": "Why are the vocabulary entries called tokens in the example?",
+        "answer": "The vocabulary can include words, word fragments, and symbols such as EOS, so token is a term that covers all of them.",
+        "evidence": [[116, 135]]
+      },
+      {
+        "id": "TF-2",
+        "question": "How does the Squatch and pizza example demonstrate why sequence information matters?",
+        "answer": "Squatch eats pizza and pizza eats Squatch use the same words, but reversing their order changes the meaning.",
+        "evidence": [[445, 472]]
+      },
+      {
+        "id": "TF-3",
+        "question": "Which noun should the pronoun refer to in the sentence about something that tasted good?",
+        "answer": "The pronoun refers to the pizza.",
+        "evidence": [[786, 817]]
+      },
+      {
+        "id": "TF-4",
+        "question": "What symbol kicks off the Spanish decoder in the walkthrough?",
+        "answer": "The decoder starts with the EOS token in this example.",
+        "evidence": [[1443, 1473]]
+      },
+      {
+        "id": "TF-5",
+        "question": "When does the decoder finish generating the Spanish output?",
+        "answer": "The decoder stops when it produces an EOS token.",
+        "evidence": [[1941, 1959], [2092, 2114]]
+      },
+      {
+        "id": "TF-6",
+        "question": "How many product categories are in the Shopify fine-tuning dataset?"
+      }
+    ]
+  }
+]

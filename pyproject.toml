@@ -21,6 +21,12 @@ dependencies = [
 [project.scripts]
 vidrag = "vidrag.main:main"
 
+[project.optional-dependencies]
+evaluation = [
+    "matplotlib>=3.11.2",
+    "scikit-learn>=1.9.1",
+]
+
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"

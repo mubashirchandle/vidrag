@@ -9,7 +9,7 @@ from webvtt import Caption
 
 from vidrag.transcript import VideoInfo, format_timestamp, youtube_url
 
-DEFAULT_MODEL = "meta/muse-ember"
+DEFAULT_MODEL = "mistralai/mistral-small-2603"
 SUMMARY_INPUT_BYTES = 24_000
 SUMMARY_EXCERPTS = 12
 
@@ -51,12 +51,16 @@ def summary_excerpt(captions: list[Caption]) -> tuple[str, bool]:
         end = start + width
         excerpt = transcript[start:end]
         if start > 0 and transcript[start - 1] != ord("\n"):
-            excerpt = excerpt.partition(b"\n")[2]
+            _, newline, rest = excerpt.partition(b"\n")
+            if newline:
+                excerpt = rest
         if end < len(transcript) and transcript[end] != ord("\n"):
-            excerpt = excerpt.rpartition(b"\n")[0]
+            complete_lines, newline, _ = excerpt.rpartition(b"\n")
+            if newline:
+                excerpt = complete_lines
         if excerpt:
             excerpts.append(excerpt)
-    return separator.join(excerpts).decode(), True
+    return separator.join(excerpts).decode(errors="ignore"), True
 
 
 def transcript_sources(documents: list[Document]) -> list[dict[str, str]]:
@@ -114,7 +118,8 @@ class LLM:
 
     def summarize_video(self, video: VideoInfo, captions: list[Caption]) -> tuple[str, bool]:
         transcript, sampled = summary_excerpt(captions)
-        prompt = f"{SUMMARY_PROMPT}\n\nVideo metadata: {json.dumps(asdict(video) | {'url': video.url})}"
+        metadata = json.dumps(asdict(video) | {"url": video.url})
+        prompt = f"{SUMMARY_PROMPT}\n\nVideo metadata: {metadata}"
         summary = self.complete(prompt, transcript, max_tokens=400)
         return summary, sampled
 
@@ -128,7 +133,8 @@ class LLM:
         if not related_documents:
             return "I could not find the answer in this video's transcript."
 
-        prompt = f"{ANSWER_PROMPT}\n\nSelected video metadata: {json.dumps(asdict(video) | {'url': video.url})}"
+        metadata = json.dumps(asdict(video) | {"url": video.url})
+        prompt = f"{ANSWER_PROMPT}\n\nSelected video metadata: {metadata}"
         content = {
             "question": question,
             "video_overview": summary,
