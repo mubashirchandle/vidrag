@@ -90,8 +90,10 @@ uv run --extra evaluation python -m evaluation.run --download --judge
 
 Each run saves `results.json` and PNG plots under `data/evaluation/` unless you set `--output-dir`.
 
-## Tests
+## Checks
 
 ```sh
+uvx ruff check .
+uvx ruff format --check .
 uv run python -m unittest discover -s tests -v
 ```
