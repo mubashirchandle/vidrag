@@ -1,41 +1,95 @@
+import re
+from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
+import webvtt
 import yt_dlp
+from webvtt import Caption
 
-TRANSCRIPT_OUTPUT_DIR = Path.cwd() / "data" / "transcript"
-TRANSCRIPT_OUTPUT_DIR.mkdir(exist_ok=True, parents=True)
-
-OUTPUT_TEMPLATE = str(TRANSCRIPT_OUTPUT_DIR / "%(title)s [%(id)s].%(ext)s")
-OUTPUT_FORMAT = "srt"
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+ENGLISH_TRACKS = ("en", "en-US", "en-GB", "en-orig")
 
 
-def download_transcript(video_url):
-    opts = {
+@dataclass(frozen=True)
+class VideoInfo:
+    id: str
+    title: str
+    channel: str | None = None
+    duration: int | None = None
+
+    @property
+    def url(self) -> str:
+        return youtube_url(self.id)
+
+
+def youtube_url(video_id: str, seconds: int | None = None) -> str:
+    url = f"https://youtu.be/{video_id}"
+    return url if seconds is None else f"{url}?t={seconds}"
+
+
+def format_timestamp(seconds: int) -> str:
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours}:{minutes:02}:{seconds:02}" if hours else f"{minutes}:{seconds:02}"
+
+
+def youtube_video_id(url: str) -> str:
+    parsed = urlsplit(url.strip())
+    parts = parsed.path.strip("/").split("/")
+    video_id = ""
+    if parsed.scheme in {"http", "https"}:
+        if parsed.hostname == "youtu.be" and len(parts) == 1:
+            video_id = parts[0]
+        elif parsed.hostname in {"youtube.com", "www.youtube.com", "m.youtube.com"}:
+            if parts == ["watch"]:
+                video_id = parse_qs(parsed.query).get("v", [""])[0]
+            elif len(parts) == 2 and parts[0] in {"shorts", "live", "embed"}:
+                video_id = parts[1]
+
+    if not VIDEO_ID.fullmatch(video_id):
+        raise ValueError("Enter a link to a single YouTube video.")
+    return video_id
+
+
+def read_transcript(path: Path) -> list[Caption]:
+    transcript = webvtt.from_srt(path) if path.suffix == ".srt" else webvtt.read(path)
+    captions = [caption for caption in transcript if caption.text.strip()]
+    if not captions:
+        raise ValueError("The video has no usable English captions.")
+    return captions
+
+
+def download_transcript(
+    video_url: str, output_dir: Path = Path("data/transcript")
+) -> tuple[Path, VideoInfo]:
+    video_id = youtube_video_id(video_url)
+    output_dir.mkdir(exist_ok=True, parents=True)
+    options = {
         "writesubtitles": True,
         "writeautomaticsub": True,
-        "subtitleslangs": ["en"],
-        "subtitlesformat": OUTPUT_FORMAT,
+        "subtitleslangs": list(ENGLISH_TRACKS),
+        "subtitlesformat": "srt/vtt",
         "skip_download": True,
+        "noplaylist": True,
         "quiet": True,
-        "outtmpl": OUTPUT_TEMPLATE,
+        "outtmpl": str(output_dir / "%(id)s.%(ext)s"),
     }
 
-    with yt_dlp.YoutubeDL(opts) as ydl:
-        ydl.download(video_url)
-        metadata = ydl.extract_info(video_url, download=False)
+    with yt_dlp.YoutubeDL(options) as ydl:
+        metadata = ydl.extract_info(youtube_url(video_id), download=True)
 
-    video_id = metadata["id"]
-    video_info = {
-        "id": video_id,
-        "title": metadata.get("title"),
-        "channel": metadata.get("channel") or metadata.get("uploader"),
-        "duration": metadata.get("duration"),
-        "thumbnail": metadata.get("thumbnail"),
-        "url": video_url,
-    }
-
-    files = list(TRANSCRIPT_OUTPUT_DIR.glob(f"**/*{video_id}*.{OUTPUT_FORMAT}"))
-    if not files:
-        return None, video_info
-
-    return files[0], video_info
+    video = VideoInfo(
+        id=video_id,
+        title=metadata.get("title") or video_id,
+        channel=metadata.get("channel") or metadata.get("uploader"),
+        duration=metadata.get("duration"),
+    )
+    tracks = metadata.get("requested_subtitles") or {}
+    for language in ENGLISH_TRACKS:
+        filename = tracks.get(language, {}).get("filepath")
+        if filename:
+            path = Path(filename)
+            if path.suffix in {".srt", ".vtt"} and path.is_file():
+                return path, video
+    raise ValueError("No downloadable English captions were found for this video.")

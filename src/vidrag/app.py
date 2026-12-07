@@ -2,13 +2,13 @@ import streamlit as st
 
 from vidrag.llm import LLM
 from vidrag.rag import RAG
-from vidrag.transcript import download_transcript
+from vidrag.transcript import download_transcript, read_transcript
 
 APP_TITLE = "VidRAG"
 
 
 def main():
-    if st.session_state.get("rag"):
+    if "rag" in st.session_state:
         rag = st.session_state.get("rag")
     else:
         rag = RAG()
@@ -38,10 +38,9 @@ def main():
 
     if load_video_clicked:
         transcript_file, video_info = download_transcript(video_url)
-        if not transcript_file:
-            raise ValueError("An error occurred while saving the transcript file")
-
-        rag.add_video(transcript_file)
+        st.session_state["video_index_id"] = rag.add_video(
+            video_info, read_transcript(transcript_file)
+        )
         st.session_state["video_info"] = video_info
         st.session_state["transcript_file_path"] = transcript_file
         st.session_state["question"] = ""
@@ -51,7 +50,7 @@ def main():
         video_info = st.session_state.get("video_info")
         st.divider()
 
-        st.subheader(video_info["title"])
+        st.subheader(video_info.title)
 
         columns = st.columns([8, 2], vertical_alignment="bottom")
         with columns[0]:
@@ -65,7 +64,7 @@ def main():
             )
 
         if get_answer_clicked:
-            related_docs = rag.get_documents_for_question(question)
+            related_docs = rag.get_documents_for_question(st.session_state["video_index_id"], question)
             response = llm.answer_question(question, related_docs)
             st.session_state["response"] = response
 

@@ -49,8 +49,6 @@ class LLM:
         """)
         system_prompt += context
 
-        print(system_prompt)
-
         messages = [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": question},

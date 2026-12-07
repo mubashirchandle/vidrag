@@ -1,71 +1,91 @@
+import hashlib
+import json
 from pathlib import Path
 
-import webvtt
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
+from webvtt import Caption
+
+from vidrag.transcript import VideoInfo
 
 
 class RAG:
-    CHUNK_SIZE: int = 1000
-    OVERLAP_LINES: int = 3
-    K: int = 10
+    CHUNK_SIZE = 1000
+    OVERLAP_LINES = 3
+    K = 10
 
-    def __init__(self):
-        self.embedding: HuggingFaceEmbeddings = HuggingFaceEmbeddings(
-            model="all-MiniLM-L6-v2"
+    def __init__(self, db_path: Path = Path("data/vector_store")):
+        self.vector_store = Chroma(
+            collection_name="video-transcripts-v2",
+            persist_directory=str(db_path),
+            embedding_function=HuggingFaceEmbeddings(model="all-MiniLM-L6-v2"),
         )
 
-        self.db_path: Path = Path.cwd().joinpath("data", "vector_store")
-        if self.db_path.exists():
-            Chroma(
-                persist_directory=str(self.db_path), embedding_function=self.embedding
-            ).delete_collection()
+    def add_video(self, video: VideoInfo, captions: list[Caption]) -> str:
+        if not captions:
+            raise ValueError("The video has no usable English captions.")
 
-        self.vector_store: Chroma = Chroma(
-            collection_name="yt-transcripts",
-            persist_directory=str(self.db_path),
-            embedding_function=self.embedding,
+        content = [(caption.start, caption.end, caption.text) for caption in captions]
+        fingerprint = hashlib.sha256(json.dumps(content).encode()).hexdigest()
+        index_id = f"{video.id}:{fingerprint}"
+        documents = self.chunk_documents(video, index_id, captions)
+        existing = set(self.vector_store.get(where={"video_index_id": index_id}, include=[])["ids"])
+        pending = [document for document in documents if document.id not in existing]
+        for start in range(0, len(pending), 128):
+            self.vector_store.add_documents(pending[start : start + 128])
+        return index_id
+
+    def chunk_documents(
+        self, video: VideoInfo, index_id: str, captions: list[Caption]
+    ) -> list[Document]:
+        chunks = []
+        current = []
+        size = 0
+        for caption in captions:
+            line_size = len(caption.text) + 1
+            if current and size + line_size > self.CHUNK_SIZE:
+                chunks.append(current)
+                current = current[-self.OVERLAP_LINES :]
+                size = sum(len(line.text) + 1 for line in current)
+                while current and size + line_size > self.CHUNK_SIZE:
+                    size -= len(current.pop(0).text) + 1
+            current.append(caption)
+            size += line_size
+        if current:
+            chunks.append(current)
+
+        return [
+            Document(
+                id=f"{index_id}:{position}",
+                page_content="\n".join(caption.text for caption in chunk),
+                metadata={
+                    "video_id": video.id,
+                    "video_url": video.url,
+                    "video_index_id": index_id,
+                    "position": position,
+                    "start_time": chunk[0].start,
+                    "end_time": chunk[-1].end,
+                    "start_seconds": chunk[0].start_in_milliseconds / 1000,
+                    "end_seconds": chunk[-1].end_in_milliseconds / 1000,
+                },
+            )
+            for position, chunk in enumerate(chunks)
+        ]
+
+    def get_documents_for_question(
+        self, video_index_id: str, question: str, *, k: int = K
+    ) -> list[Document]:
+        return self.vector_store.similarity_search(
+            question, k=k, filter={"video_index_id": video_index_id}
         )
 
-        # Clear out the old collection for easier debugging.
-        self.vector_store.reset_collection()
-
-    def add_video(self, transcript_file: Path) -> list[str]:
-        chunk_lines: list[webvtt.Caption] = []
-        documents: list[Document] = []
-
-        for line in webvtt.from_srt(transcript_file):
-            if len("\n".join([line.text for line in chunk_lines])) > self.CHUNK_SIZE:
-                documents.append(self.get_document_for_chunk(chunk_lines))
-                chunk_lines = chunk_lines[-self.OVERLAP_LINES :]
-
-            chunk_lines.append(line)
-
-        added_document_ids = self.vector_store.add_documents(documents)
-        return added_document_ids
-
-    def get_all_documents(self):
-        return self.vector_store.get()
-
-    def get_document_for_chunk(self, chunk_lines: list[webvtt.Caption]):
-        start_time = chunk_lines[0].start
-        end_time = chunk_lines[-1].end
-        raw_transcript = "\n\n".join(
-            [f"{line.start} --> {line.end}\n{line.text}" for line in chunk_lines]
-        )
-
-        metadata = {
-            "start_time": start_time,
-            "end_time": end_time,
-            "raw_transcript": raw_transcript,
-        }
-        document_text = "\n".join([line.text for line in chunk_lines])
-        return Document(page_content=document_text, metadata=metadata)
-
-    def get_documents_for_question(self, question: str) -> list[Document]:
-        retriever = self.vector_store.as_retriever(search_kwargs={"k": self.K})
-        return retriever.invoke(question)
-
-    def __len__(self) -> int:
-        return self.vector_store._collection.count()
+    def get_video_documents(self, video_index_id: str) -> list[Document]:
+        rows = self.vector_store.get(where={"video_index_id": video_index_id})
+        documents = [
+            Document(id=doc_id, page_content=text, metadata=metadata)
+            for doc_id, text, metadata in zip(
+                rows["ids"], rows["documents"], rows["metadatas"], strict=True
+            )
+        ]
+        return sorted(documents, key=lambda document: document.metadata["position"])
