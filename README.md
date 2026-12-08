@@ -22,14 +22,16 @@ The command line accepts the same URL and an optional question.
 uv run vidrag 'https://youtu.be/6-fOJ79HW9U' 'What do the encoder and decoder do?'
 ```
 
-## How it works
+## Architecture
 
-1. `yt-dlp` fetches English captions. VidRAG keeps the caption times and splits the text into overlapping chunks.
-2. [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) embeds the chunks and questions. Chroma stores the embeddings locally and searches only the selected video and transcript version. Reloading the same captions reuses the indexed chunks.
-3. The first load in a session generates an overview. VidRAG sends at most 24,000 characters of captions, using up to 12 excerpts spaced across long transcripts. The overview has a 4,096-token response limit. Loading the same video again in that session reuses its overview.
-4. For each question, OpenRouter receives the video metadata, overview, question, and up to ten retrieved passages. VidRAG asks the model to cite the supplied YouTube timestamp links and say when the passages do not support an answer. The UI also shows the retrieved passages.
+![VidRAG architecture showing how timed transcript chunks and questions are embedded, how Chroma retrieves matching passages, and how OpenRouter generates timestamped answers](docs/architecture.png)
 
-Captions and the Chroma index are stored under `data/`. The default OpenRouter model is `meta/muse-ember`.
+[VidRAG architecture diagram (SVG)](docs/architecture.svg)
+
+1. **Load the captions.** The app validates the YouTube link before fetching English subtitles and video metadata. Caption files are saved in `data/transcript/`. [Caption loader](src/vidrag/transcript.py)
+2. **Index the chunks.** Chunks target 1,000 characters with up to three overlapping caption lines. Each chunk's text is embedded with [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Chroma stores the embeddings alongside the original text and timestamps in `data/vector_store/`. The index key combines the video ID with a hash of the caption text and times. Loading the same caption version reuses its embeddings. [Indexing code](src/vidrag/rag.py)
+3. **Make an overview.** The first time you load each video in a Streamlit session, VidRAG sends up to 24,000 characters of captions for summarization, using up to 12 excerpts spaced across long transcripts. The response limit is 4,096 tokens. Returning to that video in the same session reuses its overview and index key. [Overview code](src/vidrag/llm.py)
+4. **Retrieve and answer.** The same MiniLM model embeds the question. Chroma compares it with the chunks for the active video and caption version. The answer prompt includes the question, overview, video metadata, and retrieved passages. Each passage gets a YouTube link to its start time. [Streamlit workflow](src/vidrag/app.py) and [answer prompt](src/vidrag/llm.py)
 
 ## Evaluation
 
@@ -77,11 +79,11 @@ The exact-link check passed on 19/20 answers. The evidence-link check passed on 
 
 ![Mistral Small answer scores by judge](evaluation/results/answer-quality.png)
 
-For the question about the household analogy for compression, MiniLM found the toy-box example at rank 1. [Source at 1:01](https://youtu.be/6-fOJ79HW9U?t=61)
+For the question about the household analogy for compression, MiniLM found the toy-box example at rank 1. [Toy-box analogy at 1:01](https://youtu.be/6-fOJ79HW9U?t=61)
 
 ### Model comparison
 
-Muse Ember, GPT-6.2 Sol, and Claude Opus 5.5 each generated their own video overviews and answered the same 24 questions using the same retrieved passages. A case counted as correct, grounded, or abstained if both judges passed it.
+Muse Ember, GPT-6.2 Sol, and Claude Opus 5.5 each generated their own video overviews and answered the same 24 questions using the same retrieved passages. A case counted as correct, grounded, or abstained if both judges passed it. Each model name links to its question-level results in JSON.
 
 | Model | Correct | Grounded | Abstained | Exact links | Evidence links | Generator cost | Judge cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

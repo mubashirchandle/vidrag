@@ -162,7 +162,7 @@ def write_report(results: dict, output: Path) -> None:
             by_video[name].append(ranks["hit_rate"][3])
     plot(
         output / "retrieval-by-video.png",
-        "Retrieval by video at rank 3",
+        "Hit@3 by video",
         [video["short_title"] for video in results["videos"]],
         by_video,
     )

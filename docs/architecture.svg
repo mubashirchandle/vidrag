@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>VidRAG architecture</title>
+<desc>A YouTube URL yields captions and metadata. MiniLM embeds timed chunks for Chroma. The same model embeds the question for a video-scoped search. The answer prompt combines the question, video overview, metadata, and retrieved passages.</desc>
+<defs>
+<marker id="default" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 12 6 L 0 12 Z" fill="#597189"/></marker>
+<marker id="index" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 12 6 L 0 12 Z" fill="#25715E"/></marker>
+<marker id="overview" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 12 6 L 0 12 Z" fill="#76549D"/></marker>
+</defs>
+<g font-family="Adwaita Sans, Noto Sans, sans-serif">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F5F8FC" stroke="none" stroke-width="1.5"/>
+<text x="68" y="97" font-size="54" font-weight="700" fill="#132B45" text-anchor="start">VidRAG architecture</text>
+<rect x="48" y="154" width="1504" height="188" rx="22" fill="#FBFDFF" stroke="#D7E2ED" stroke-width="1.5"/>
+<rect x="350" y="384" width="284" height="172" rx="22" fill="#FBFDFF" stroke="#D7E2ED" stroke-width="1.5"/>
+<rect x="654" y="384" width="898" height="172" rx="22" fill="#FBFDFF" stroke="#D7E2ED" stroke-width="1.5"/>
+<rect x="524" y="684" width="1028" height="162" rx="22" fill="#FBFDFF" stroke="#D7E2ED" stroke-width="1.5"/>
+<text x="72" y="183" font-size="22" font-weight="700" fill="#244D78" text-anchor="start">Load a video</text>
+<text x="376" y="413" font-size="22" font-weight="700" fill="#593A7C" text-anchor="start">Make the overview</text>
+<text x="680" y="413" font-size="22" font-weight="700" fill="#244D78" text-anchor="start">Retrieve passages</text>
+<path d="M 318 259 H 367" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 622 259 H 671" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 926 259 H 975" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 1230 259 H 1279" fill="none" stroke="#25715E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#index)"/>
+<path d="M 800 196 V 182 H 1408 V 193" fill="none" stroke="#25715E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#index)"/>
+<text x="1104" y="174" font-size="17" font-weight="400" fill="#25715E" text-anchor="middle">Chunk text + timestamps</text>
+<path d="M 604 322 V 420" fill="none" stroke="#76549D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#overview)"/>
+<path d="M 1408 322 V 420" fill="none" stroke="#25715E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#index)"/>
+<text x="588" y="370" font-size="17" font-weight="400" fill="#76549D" text-anchor="end">Capped captions + metadata</text>
+<text x="1393" y="370" font-size="17" font-weight="400" fill="#25715E" text-anchor="end">Stored vectors and text</text>
+<path d="M 926 482 H 975" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 1230 482 H 1279" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 496 541 V 623 H 627 V 702" fill="none" stroke="#76549D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#overview)"/>
+<path d="M 800 541 V 702" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 1408 541 V 630 H 866 V 702" fill="none" stroke="#25715E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#index)"/>
+<text x="480" y="602" font-size="17" font-weight="400" fill="#76549D" text-anchor="end">Overview + metadata</text>
+<text x="785" y="610" font-size="17" font-weight="400" fill="#597189" text-anchor="end">Question text</text>
+<text x="1120" y="615" font-size="17" font-weight="400" fill="#25715E" text-anchor="middle">Retrieved passages + timestamps</text>
+<path d="M 916 765 H 975" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<path d="M 1230 765 H 1279" fill="none" stroke="#597189" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#default)"/>
+<rect x="72" y="201" width="240" height="115" rx="15" fill="#FFFFFF" stroke="#CEDAE5" stroke-width="1.5"/>
+<text x="89" y="237" font-size="26" font-weight="700" fill="#142B44" text-anchor="start">YouTube URL</text>
+<text x="89" y="265" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Streamlit input</text>
+<rect x="376" y="201" width="240" height="115" rx="15" fill="#FFFFFF" stroke="#CEDAE5" stroke-width="1.5"/>
+<text x="393" y="237" font-size="26" font-weight="700" fill="#142B44" text-anchor="start">Transcript</text>
+<text x="393" y="265" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">English captions</text>
+<text x="393" y="287" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">and video metadata</text>
+<rect x="680" y="201" width="240" height="115" rx="15" fill="#FFFFFF" stroke="#CEDAE5" stroke-width="1.5"/>
+<text x="697" y="237" font-size="26" font-weight="700" fill="#142B44" text-anchor="start">Timed chunks</text>
+<text x="697" y="265" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Overlapping caption text</text>
+<text x="697" y="287" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Start and end times</text>
+<rect x="984" y="201" width="240" height="115" rx="15" fill="#EBF3FE" stroke="#B7CEE9" stroke-width="1.5"/>
+<text x="1001" y="237" font-size="26" font-weight="700" fill="#18467B" text-anchor="start">MiniLM</text>
+<text x="1001" y="265" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Embed the chunk text</text>
+<text x="1001" y="287" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Chunk embeddings</text>
+<rect x="1288" y="201" width="240" height="115" rx="15" fill="#E8F5F0" stroke="#B3D9CB" stroke-width="1.5"/>
+<text x="1305" y="237" font-size="26" font-weight="700" fill="#195A4B" text-anchor="start">Chroma index</text>
+<text x="1305" y="265" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Store vectors with text,</text>
+<text x="1305" y="287" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">timestamps, and video key</text>
+<rect x="376" y="429" width="240" height="106" rx="15" fill="#F3EDF9" stroke="#D7C5EA" stroke-width="1.5"/>
+<text x="393" y="465" font-size="26" font-weight="700" fill="#593A7C" text-anchor="start">Video overview</text>
+<text x="393" y="493" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">OpenRouter summary</text>
+<text x="393" y="515" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Shown in Streamlit</text>
+<rect x="680" y="429" width="240" height="106" rx="15" fill="#FFFFFF" stroke="#CEDAE5" stroke-width="1.5"/>
+<text x="697" y="465" font-size="26" font-weight="700" fill="#142B44" text-anchor="start">User question</text>
+<text x="697" y="493" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Streamlit input</text>
+<rect x="984" y="429" width="240" height="106" rx="15" fill="#EBF3FE" stroke="#B7CEE9" stroke-width="1.5"/>
+<text x="1001" y="465" font-size="26" font-weight="700" fill="#18467B" text-anchor="start">MiniLM</text>
+<text x="1001" y="493" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Embed the question</text>
+<text x="1001" y="515" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Question embedding</text>
+<rect x="1288" y="429" width="240" height="106" rx="15" fill="#E8F5F0" stroke="#B3D9CB" stroke-width="1.5"/>
+<text x="1305" y="465" font-size="26" font-weight="700" fill="#195A4B" text-anchor="start">Search Chroma</text>
+<text x="1305" y="493" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Up to 10 similar chunks</text>
+<text x="1305" y="515" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Filter by active video key</text>
+<rect x="550" y="711" width="360" height="110" rx="15" fill="#FFFFFF" stroke="#CEDAE5" stroke-width="1.5"/>
+<text x="567" y="747" font-size="26" font-weight="700" fill="#142B44" text-anchor="start">Answer prompt</text>
+<text x="567" y="775" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Combine the question, video context,</text>
+<text x="567" y="797" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">and passages with YouTube time links</text>
+<rect x="984" y="711" width="240" height="110" rx="15" fill="#F3EDF9" stroke="#D7C5EA" stroke-width="1.5"/>
+<text x="1001" y="747" font-size="26" font-weight="700" fill="#593A7C" text-anchor="start">OpenRouter</text>
+<text x="1001" y="775" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Generate from evidence</text>
+<text x="1001" y="797" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Muse Ember by default</text>
+<rect x="1288" y="711" width="240" height="110" rx="15" fill="#FFFFFF" stroke="#CEDAE5" stroke-width="1.5"/>
+<text x="1305" y="747" font-size="26" font-weight="700" fill="#142B44" text-anchor="start">Streamlit</text>
+<text x="1305" y="775" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">Answer with time links</text>
+<text x="1305" y="797" font-size="18" font-weight="400" fill="#364C60" text-anchor="start">and retrieved passages</text>
+</g>
+</svg>
