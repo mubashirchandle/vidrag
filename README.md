@@ -109,11 +109,11 @@ For the question about the household analogy for compression, MiniLM found the t
 
 Muse Ember, GPT-6.2 Sol, and Claude Opus 5.5 each generated their own video overviews and answered the same 24 questions using the same retrieved passages. A case counted as correct, grounded, or abstained if both judges passed it. Each model name links to its question-level results in JSON.
 
-| Model | Correct | Grounded | Abstained | Exact links | Evidence links | Generator cost | Judge cost |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Muse Ember](evaluation/model-comparison/muse-ember.json) | 20/20 | 20/20 | 4/4 | 20/20 | 20/20 | $0.0224 | $0.0366 |
-| [GPT-6.2 Sol](evaluation/model-comparison/gpt-6.2-sol.json) | 20/20 | 20/20 | 3/4 | 20/20 | 20/20 | $0.2266 | $0.0361 |
-| [Claude Opus 5.5](evaluation/model-comparison/claude-opus-5.5.json) | 19/20 | 19/20 | 4/4 | 20/20 | 20/20 | $0.7377 | $0.0384 |
+| Model | Reasoning effort | Correct | Grounded | Abstained | Exact links | Evidence links | Generator cost | Judge cost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Muse Ember](evaluation/model-comparison/muse-ember.json) | `max` | 20/20 | 20/20 | 4/4 | 20/20 | 20/20 | $0.0224 | $0.0366 |
+| [GPT-6.2 Sol](evaluation/model-comparison/gpt-6.2-sol.json) | `medium` | 20/20 | 20/20 | 3/4 | 20/20 | 20/20 | $0.2266 | $0.0361 |
+| [Claude Opus 5.5](evaluation/model-comparison/claude-opus-5.5.json) | `high` | 19/20 | 19/20 | 4/4 | 20/20 | 20/20 | $0.7377 | $0.0384 |
 
 Muse Ember passed both judges on all 20 answerable questions and all four out-of-scope questions at the lowest generation cost. Generator cost includes the overviews and answers. Judge cost covers the separate grading requests.
 
