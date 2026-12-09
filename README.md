@@ -22,6 +22,30 @@ The command line accepts the same URL and an optional question.
 uv run vidrag 'https://youtu.be/6-fOJ79HW9U' 'What do the encoder and decoder do?'
 ```
 
+## App screenshots
+
+These examples use the same video, *Autoencoders explained*.
+
+### Video overview
+
+![VidRAG showing the loaded video, its generated overview, and the question field](docs/video_overview.png)
+
+### Answer with a timestamp
+
+![VidRAG answers the compression question with a toy-box analogy and links to 1:01 in the video](docs/valid_question.png)
+
+### Out-of-scope questions
+
+VidRAG says when it can’t find an answer in the transcript.
+
+**How do CNNs work?**
+
+![VidRAG says the transcript lacks an explanation of how CNNs work](docs/out_of_scope_question_1.png)
+
+**What’s the most efficient way to train an autoencoder?**
+
+![VidRAG says the transcript lacks an answer about the most efficient training method](docs/out_of_scope_question_2.png)
+
 ## Architecture
 
 ![VidRAG architecture showing how timed transcript chunks and questions are embedded, how Chroma retrieves matching passages, and how OpenRouter generates timestamped answers](docs/architecture.png)
